@@ -1,0 +1,14 @@
+GameProject {
+ ID "SRZResistanceClean"
+ GUID "1AFE6E58F625A201"
+ TITLE "SRZResistanceClean"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}
