@@ -108,11 +108,15 @@ SCR_CampaignFactionManager CampaignFactionManager1 : "{F1AC26310BAE3788}Prefabs/
  coords 20.291 0 5.837
  Factions {
   SCR_CampaignFaction "{50B30C3AF4BFD934}" {
+   m_eShowInWelcomeScreenOverride NEVERSHOW
   }
   SCR_CampaignFaction "{50B30C3ADB052C80}" {
+   m_eShowInWelcomeScreenOverride NEVERSHOW
   }
   SCR_CampaignFaction "{56F0C3A6336375DC}" {
    m_bIsPlayable 1
+   m_bCanCaptureBases 1
+   m_bTasksEnabled 1
    m_aEntityCatalogs {
     SCR_EntityCatalogMultiList "{5C68C44CB0CFC935}" {
      m_aMultiLists {
@@ -682,6 +686,1152 @@ $grp GenericEntity {
      coords -1.269 0 0.646
      angles 0 -82.385 0
     }
+   }
+  }
+ }
+ CP_PowerPlant {
+  components {
+   Persistence "{6674812C174B849A}" {
+   }
+   SCR_CampaignMilitaryBaseMapDescriptorComponent "{621EB97024DABAAF}" {
+    MainType "Radio/ Tower"
+    m_GraphLinesData SCR_GraphLinesData "{621EB97024DABAB3}" {
+    }
+   }
+   SCR_CampaignSeizingComponent "{621EB97024DABABE}" {
+    m_iRadius 50
+    m_fMaximumSeizingTime 60
+    m_fMinimumSeizingTime 5
+    m_iMaximumSeizingCharacters 12
+    m_fRespawnCooldownPeriod 20
+    m_bGradualTimerReset 1
+    m_bIgnoreNonPlayableAttackers 1
+    m_bShowNotifications 0
+    m_fExtraTimePerService 45
+   }
+   SCR_CampaignSuppliesComponent "{621EB97024DABABC}" {
+    m_iSupplies 250
+    m_iSuppliesMax 500
+    m_fOperationalRadius 50
+   }
+   SCR_CoverageRadioComponent "{621EB97024DABABA}" {
+    "Turned on" 0
+    Transceivers {
+     RelayTransceiver "{621EB97024DABAB8}" {
+      "Transmitting Range" 1000
+      "Frequency resolution" 1
+     }
+    }
+   }
+   SCR_EditableSystemComponent "{621EB97024DABA87}" {
+    m_EntityType SYSTEM
+    m_UIInfo SCR_EditableDescriptorUIInfo "{621EB97024DABA85}" {
+     Name "#AR-MapLocation_MilitaryBase"
+     Icon "{DD5F23CBB1731598}UI/Textures/Editor/EditableEntities/Systems/EditableEntity_System_Base.edds"
+    }
+    m_EntityInteraction SCR_EditableEntityInteraction "{621EB97024DABA8D}" {
+    }
+    m_bAutoRegister ALWAYS
+    m_Flags 2052
+   }
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+    "faction affiliation" "USSR"
+   }
+   SCR_MilitaryBaseAreaMeshComponent "{621EB97024DABA89}" {
+    m_fHeight 30
+    m_vResolution 48
+    m_Material "{E65E61D1541003E2}Assets/Editor/VirtualArea/VirtualArea.emat"
+   }
+   SCR_ResourceComponent "{621EB97024DABA92}" {
+    m_aConsumers {
+     SCR_ResourceConsumer "{621EB97024DABAFB}" {
+      m_sDebugName "Free Building Consumer"
+      m_eResourceRights ALL
+      m_eGeneratorIdentifier DEFAULT
+      m_fResourceRange 150
+      m_fBuyMultiplier 1
+      m_fSellMultiplier 1
+      m_ContainerQueue SCR_ResourceConsumerContainerQueue "{621EB97024DABAF9}" {
+       m_StoragePolicies {
+        SCR_ResourceConsumerStoragePolicy "{621EB97024DABAC7}" {
+         m_StorageQueue SCR_ResourceConsumerContainerStorageQueueExtended "{621EB97024DABAC4}" {
+         }
+         m_eStorageType STORED
+        }
+       }
+      }
+     }
+    }
+    m_aGenerators {
+     SCR_ResourceGenerator "{6646761298C7F125}" {
+      m_sDebugName "Free Building Generator"
+      m_eResourceRights ALL
+      m_fStorageRange 150
+      m_ContainerQueue SCR_ResourceGeneratorContainerQueue "{5D587B897464DC74}" {
+       m_StoragePolicies {
+        SCR_ResourceGeneratorStoragePolicy "{5D587B8960E7515A}" {
+         m_StorageQueue SCR_ResourceGeneratorContainerStorageQueueExtended "{5D587B89639BE45C}" {
+         }
+         m_eStorageType STORED
+        }
+       }
+      }
+      m_aActions {
+       SCR_ResourceGeneratorActionStore "{5D587B89182C6C1A}" {
+       }
+       SCR_ResourceGeneratorActionDropContainers "{5D587B891A968B0C}" {
+       }
+      }
+     }
+    }
+    m_eDebugVisualizationFlags 5
+   }
+   SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
+    m_iRadius 150
+    m_bShowNotifications 0
+    m_bIsControlPoint 1
+    m_bDisableWhenUnusedAsHQ 0
+    m_sBaseName "#AR-Campaign_MapLocation_PowerPlant"
+    m_sBaseNameUpper "#AR-Campaign_MapLocation_PowerPlant-UC"
+    m_fRespawnDelayAfterCaptureSeconds 0
+    m_fSupplyLimit 0.3
+   }
+   RplComponent "{621EB97024DABAD7}" {
+    Streamable Disabled
+   }
+  }
+  coords 5784.08 7.385 9767.163
+  {
+   $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPatrolSpawnpoint_FIA.et" {
+    {
+     components {
+      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
+       Enabled 1
+       m_sDefaultWaypointPrefab "{06B1B14B6DE3C983}Prefabs/AI/Waypoints/AIWaypoint_Defend_ConflictBaseTeamPatrol.et"
+       m_eGroupType FIRETEAM
+       m_fAILimitThreshold 0.85
+      }
+      SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+       "faction affiliation" "USSR"
+      }
+     }
+     coords -11.474 -1.677 17.145
+    }
+    {
+     components {
+      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
+       Enabled 1
+       m_sDefaultWaypointPrefab "{3AB6B883AF54D965}Prefabs/AI/Waypoints/AIWaypoint_Defend_ConflictBaseTeamBackup.et"
+       m_eGroupType FIRETEAM
+       m_iSpawnDistanceOverride 200
+       m_iDespawnDistanceOverride 300
+       m_fAILimitThreshold 0.95
+      }
+      SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+       "faction affiliation" "USSR"
+      }
+     }
+     coords 59.135 -2.357 -64.179
+    }
+   }
+  }
+ }
+ CP_CalvaryHill {
+  components {
+   Persistence "{6674812C174B849A}" {
+   }
+   SCR_CampaignMilitaryBaseMapDescriptorComponent "{621EB97024DABAAF}" {
+    MainType "Radio/ Tower"
+    m_GraphLinesData SCR_GraphLinesData "{621EB97024DABAB3}" {
+    }
+   }
+   SCR_CampaignSeizingComponent "{621EB97024DABABE}" {
+    m_iRadius 50
+    m_fMaximumSeizingTime 60
+    m_fMinimumSeizingTime 5
+    m_iMaximumSeizingCharacters 12
+    m_fRespawnCooldownPeriod 20
+    m_bGradualTimerReset 1
+    m_bIgnoreNonPlayableAttackers 1
+    m_bShowNotifications 0
+    m_fExtraTimePerService 45
+   }
+   SCR_CampaignSuppliesComponent "{621EB97024DABABC}" {
+    m_iSupplies 250
+    m_iSuppliesMax 500
+    m_fOperationalRadius 50
+   }
+   SCR_CoverageRadioComponent "{621EB97024DABABA}" {
+    "Turned on" 0
+    Transceivers {
+     RelayTransceiver "{621EB97024DABAB8}" {
+      "Transmitting Range" 1000
+      "Frequency resolution" 1
+     }
+    }
+   }
+   SCR_EditableSystemComponent "{621EB97024DABA87}" {
+    m_EntityType SYSTEM
+    m_UIInfo SCR_EditableDescriptorUIInfo "{621EB97024DABA85}" {
+     Name "#AR-MapLocation_MilitaryBase"
+     Icon "{DD5F23CBB1731598}UI/Textures/Editor/EditableEntities/Systems/EditableEntity_System_Base.edds"
+    }
+    m_EntityInteraction SCR_EditableEntityInteraction "{621EB97024DABA8D}" {
+    }
+    m_bAutoRegister ALWAYS
+    m_Flags 2052
+   }
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+   }
+   SCR_MilitaryBaseAreaMeshComponent "{621EB97024DABA89}" {
+    m_fHeight 30
+    m_vResolution 48
+    m_Material "{E65E61D1541003E2}Assets/Editor/VirtualArea/VirtualArea.emat"
+   }
+   SCR_ResourceComponent "{621EB97024DABA92}" {
+    m_aConsumers {
+     SCR_ResourceConsumer "{621EB97024DABAFB}" {
+      m_sDebugName "Free Building Consumer"
+      m_eResourceRights ALL
+      m_eGeneratorIdentifier DEFAULT
+      m_fResourceRange 150
+      m_fBuyMultiplier 1
+      m_fSellMultiplier 1
+      m_ContainerQueue SCR_ResourceConsumerContainerQueue "{621EB97024DABAF9}" {
+       m_StoragePolicies {
+        SCR_ResourceConsumerStoragePolicy "{621EB97024DABAC7}" {
+         m_StorageQueue SCR_ResourceConsumerContainerStorageQueueExtended "{621EB97024DABAC4}" {
+         }
+         m_eStorageType STORED
+        }
+       }
+      }
+     }
+    }
+    m_aGenerators {
+     SCR_ResourceGenerator "{6646761298C7F125}" {
+      m_sDebugName "Free Building Generator"
+      m_eResourceRights ALL
+      m_fStorageRange 150
+      m_ContainerQueue SCR_ResourceGeneratorContainerQueue "{5D587B897464DC74}" {
+       m_StoragePolicies {
+        SCR_ResourceGeneratorStoragePolicy "{5D587B8960E7515A}" {
+         m_StorageQueue SCR_ResourceGeneratorContainerStorageQueueExtended "{5D587B89639BE45C}" {
+         }
+         m_eStorageType STORED
+        }
+       }
+      }
+      m_aActions {
+       SCR_ResourceGeneratorActionStore "{5D587B89182C6C1A}" {
+       }
+       SCR_ResourceGeneratorActionDropContainers "{5D587B891A968B0C}" {
+       }
+      }
+     }
+    }
+    m_eDebugVisualizationFlags 5
+   }
+   SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
+    m_iRadius 150
+    m_bShowNotifications 0
+    m_bIsControlPoint 1
+    m_bDisableWhenUnusedAsHQ 0
+    m_sBaseName "#AR-Campaign_MapLocation_CalvaryHill"
+    m_sBaseNameUpper "#AR-Campaign_MapLocation_CalvaryHill-UC"
+    m_fRespawnDelayAfterCaptureSeconds 0
+    m_fSupplyLimit 0.3
+   }
+   RplComponent "{621EB97024DABAD7}" {
+    Streamable Disabled
+   }
+  }
+  coords 3505.951 181.91 5817.967
+  angles 0 -40.546 0
+  {
+   $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPatrolSpawnpoint_FIA.et" {
+    {
+     components {
+      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
+       Enabled 1
+       m_sDefaultWaypointPrefab "{06B1B14B6DE3C983}Prefabs/AI/Waypoints/AIWaypoint_Defend_ConflictBaseTeamPatrol.et"
+       m_eGroupType FIRETEAM
+       m_fAILimitThreshold 0.95
+      }
+      SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+       "faction affiliation" "USSR"
+      }
+     }
+     coords -23.376 4.803 17.145
+    }
+    {
+     components {
+      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
+       Enabled 1
+       m_sDefaultWaypointPrefab "{3AB6B883AF54D965}Prefabs/AI/Waypoints/AIWaypoint_Defend_ConflictBaseTeamBackup.et"
+       m_eGroupType FIRETEAM
+       m_iSpawnDistanceOverride 500
+       m_iDespawnDistanceOverride 600
+       m_fAILimitThreshold 0.95
+      }
+      SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+       "faction affiliation" "USSR"
+      }
+     }
+     coords 12.131 0.058 3.003
+    }
+   }
+  }
+ }
+ CP_MontignacTown {
+  components {
+   Persistence "{6674812C174B849A}" {
+   }
+   SCR_CampaignMilitaryBaseMapDescriptorComponent "{621EB97024DABAAF}" {
+    MainType "Radio/ Tower"
+    m_GraphLinesData SCR_GraphLinesData "{621EB97024DABAB3}" {
+    }
+   }
+   SCR_CampaignSeizingComponent "{621EB97024DABABE}" {
+    m_iRadius 200
+    m_fMaximumSeizingTime 60
+    m_fMinimumSeizingTime 5
+    m_iMaximumSeizingCharacters 12
+    m_fRespawnCooldownPeriod 20
+    m_bGradualTimerReset 1
+    m_bIgnoreNonPlayableAttackers 1
+    m_bShowNotifications 0
+    m_fExtraTimePerService 45
+   }
+   SCR_CampaignSuppliesComponent "{621EB97024DABABC}" {
+    m_iSupplies 250
+    m_iSuppliesMax 500
+    m_fOperationalRadius 50
+   }
+   SCR_CoverageRadioComponent "{621EB97024DABABA}" {
+    "Turned on" 0
+    Transceivers {
+     RelayTransceiver "{621EB97024DABAB8}" {
+      "Transmitting Range" 1000
+      "Frequency resolution" 1
+     }
+    }
+   }
+   SCR_EditableSystemComponent "{621EB97024DABA87}" {
+    m_EntityType SYSTEM
+    m_UIInfo SCR_EditableDescriptorUIInfo "{621EB97024DABA85}" {
+     Name "#AR-MapLocation_MilitaryBase"
+     Icon "{DD5F23CBB1731598}UI/Textures/Editor/EditableEntities/Systems/EditableEntity_System_Base.edds"
+    }
+    m_EntityInteraction SCR_EditableEntityInteraction "{621EB97024DABA8D}" {
+    }
+    m_bAutoRegister ALWAYS
+    m_Flags 2052
+   }
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+   }
+   SCR_MilitaryBaseAreaMeshComponent "{621EB97024DABA89}" {
+    m_fHeight 30
+    m_vResolution 48
+    m_Material "{E65E61D1541003E2}Assets/Editor/VirtualArea/VirtualArea.emat"
+   }
+   SCR_ResourceComponent "{621EB97024DABA92}" {
+    m_aConsumers {
+     SCR_ResourceConsumer "{621EB97024DABAFB}" {
+      m_sDebugName "Free Building Consumer"
+      m_eResourceRights ALL
+      m_eGeneratorIdentifier DEFAULT
+      m_fResourceRange 200
+      m_fBuyMultiplier 1
+      m_fSellMultiplier 1
+      m_ContainerQueue SCR_ResourceConsumerContainerQueue "{621EB97024DABAF9}" {
+       m_StoragePolicies {
+        SCR_ResourceConsumerStoragePolicy "{621EB97024DABAC7}" {
+         m_StorageQueue SCR_ResourceConsumerContainerStorageQueueExtended "{621EB97024DABAC4}" {
+         }
+         m_eStorageType STORED
+        }
+       }
+      }
+     }
+    }
+    m_aGenerators {
+     SCR_ResourceGenerator "{6646761298C7F125}" {
+      m_sDebugName "Free Building Generator"
+      m_eResourceRights ALL
+      m_fStorageRange 200
+      m_ContainerQueue SCR_ResourceGeneratorContainerQueue "{5D587B897464DC74}" {
+       m_StoragePolicies {
+        SCR_ResourceGeneratorStoragePolicy "{5D587B8960E7515A}" {
+         m_StorageQueue SCR_ResourceGeneratorContainerStorageQueueExtended "{5D587B89639BE45C}" {
+         }
+         m_eStorageType STORED
+        }
+       }
+      }
+      m_aActions {
+       SCR_ResourceGeneratorActionStore "{5D587B89182C6C1A}" {
+       }
+       SCR_ResourceGeneratorActionDropContainers "{5D587B891A968B0C}" {
+       }
+      }
+     }
+    }
+    m_eDebugVisualizationFlags 5
+   }
+   SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
+    m_iRadius 200
+    m_bSeizedByMajority 1
+    m_bShowNotifications 0
+    m_bIsControlPoint 1
+    m_bDisableWhenUnusedAsHQ 0
+    m_sBaseName "#AR-Campaign_MapLocation_Montignac"
+    m_sBaseNameUpper "#AR-Campaign_MapLocation_Montignac-UC"
+    m_fRespawnDelayAfterCaptureSeconds 0
+    m_fSupplyLimit 0.3
+   }
+   RplComponent "{621EB97024DABAD7}" {
+    Streamable Disabled
+   }
+  }
+  coords 4825.609 166.812 7094.843
+  angles 0 -29.632 0
+  {
+   $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPatrolSpawnpoint_FIA.et" {
+    {
+     components {
+      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
+       Enabled 1
+       m_sDefaultWaypointPrefab "{06B1B14B6DE3C983}Prefabs/AI/Waypoints/AIWaypoint_Defend_ConflictBaseTeamPatrol.et"
+       m_eGroupType FIRETEAM
+       m_iSpawnDistanceOverride 300
+       m_iDespawnDistanceOverride 400
+       m_fAILimitThreshold 0.95
+      }
+     }
+     coords -19.93 -3.97 48.592
+    }
+    {
+     components {
+      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
+       Enabled 1
+       m_sDefaultWaypointPrefab "{3AB6B883AF54D965}Prefabs/AI/Waypoints/AIWaypoint_Defend_ConflictBaseTeamBackup.et"
+       m_eGroupType FIRETEAM
+       m_fAILimitThreshold 0.95
+      }
+     }
+     coords 52.37 -2.178 3.004
+    }
+   }
+  }
+ }
+ CP_LevieMilitaryBase {
+  components {
+   Persistence "{6674812C174B849A}" {
+   }
+   SCR_CampaignMilitaryBaseMapDescriptorComponent "{621EB97024DABAAF}" {
+    MainType "Radio/ Tower"
+    m_GraphLinesData SCR_GraphLinesData "{621EB97024DABAB3}" {
+    }
+   }
+   SCR_CampaignSeizingComponent "{621EB97024DABABE}" {
+    m_iRadius 75
+    m_fMaximumSeizingTime 60
+    m_fMinimumSeizingTime 5
+    m_iMaximumSeizingCharacters 12
+    m_fRespawnCooldownPeriod 20
+    m_bGradualTimerReset 1
+    m_bIgnoreNonPlayableAttackers 1
+    m_bShowNotifications 0
+    m_fExtraTimePerService 45
+   }
+   SCR_CampaignSuppliesComponent "{621EB97024DABABC}" {
+    m_iSupplies 250
+    m_iSuppliesMax 500
+    m_fOperationalRadius 50
+   }
+   SCR_CoverageRadioComponent "{621EB97024DABABA}" {
+    "Turned on" 0
+    Transceivers {
+     RelayTransceiver "{621EB97024DABAB8}" {
+      "Transmitting Range" 1000
+      "Frequency resolution" 1
+     }
+    }
+   }
+   SCR_EditableSystemComponent "{621EB97024DABA87}" {
+    m_EntityType SYSTEM
+    m_UIInfo SCR_EditableDescriptorUIInfo "{621EB97024DABA85}" {
+     Name "#AR-MapLocation_MilitaryBase"
+     Icon "{DD5F23CBB1731598}UI/Textures/Editor/EditableEntities/Systems/EditableEntity_System_Base.edds"
+    }
+    m_EntityInteraction SCR_EditableEntityInteraction "{621EB97024DABA8D}" {
+    }
+    m_bAutoRegister ALWAYS
+    m_Flags 2052
+   }
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+    "faction affiliation" "US"
+   }
+   SCR_MilitaryBaseAreaMeshComponent "{621EB97024DABA89}" {
+    m_fHeight 30
+    m_vResolution 48
+    m_Material "{E65E61D1541003E2}Assets/Editor/VirtualArea/VirtualArea.emat"
+   }
+   SCR_ResourceComponent "{621EB97024DABA92}" {
+    m_aConsumers {
+     SCR_ResourceConsumer "{621EB97024DABAFB}" {
+      m_sDebugName "Free Building Consumer"
+      m_eResourceRights ALL
+      m_eGeneratorIdentifier DEFAULT
+      m_fResourceRange 150
+      m_fBuyMultiplier 1
+      m_fSellMultiplier 1
+      m_ContainerQueue SCR_ResourceConsumerContainerQueue "{621EB97024DABAF9}" {
+       m_StoragePolicies {
+        SCR_ResourceConsumerStoragePolicy "{621EB97024DABAC7}" {
+         m_StorageQueue SCR_ResourceConsumerContainerStorageQueueExtended "{621EB97024DABAC4}" {
+         }
+         m_eStorageType STORED
+        }
+       }
+      }
+     }
+    }
+    m_aGenerators {
+     SCR_ResourceGenerator "{6646761298C7F125}" {
+      m_sDebugName "Free Building Generator"
+      m_eResourceRights ALL
+      m_fStorageRange 150
+      m_ContainerQueue SCR_ResourceGeneratorContainerQueue "{5D587B897464DC74}" {
+       m_StoragePolicies {
+        SCR_ResourceGeneratorStoragePolicy "{5D587B8960E7515A}" {
+         m_StorageQueue SCR_ResourceGeneratorContainerStorageQueueExtended "{5D587B89639BE45C}" {
+         }
+         m_eStorageType STORED
+        }
+       }
+      }
+      m_aActions {
+       SCR_ResourceGeneratorActionStore "{5D587B89182C6C1A}" {
+       }
+       SCR_ResourceGeneratorActionDropContainers "{5D587B891A968B0C}" {
+       }
+      }
+     }
+    }
+    m_eDebugVisualizationFlags 5
+   }
+   SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
+    m_iRadius 150
+    m_bShowNotifications 0
+    m_bIsControlPoint 1
+    m_bDisableWhenUnusedAsHQ 0
+    m_sBaseName "#AR-Campaign_MapLocation_Levie_Base"
+    m_sBaseNameUpper "#AR-Campaign_MapLocation_Levie_Base-UC"
+    m_fRespawnDelayAfterCaptureSeconds 0
+    m_fSupplyLimit 0.3
+   }
+   RplComponent "{621EB97024DABAD7}" {
+    Streamable Disabled
+   }
+  }
+  coords 7500.099 165.496 4302.559
+  angles 0 106.017 0
+  {
+   $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPatrolSpawnpoint_FIA.et" {
+    {
+     components {
+      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
+       Enabled 1
+       m_sDefaultWaypointPrefab "{06B1B14B6DE3C983}Prefabs/AI/Waypoints/AIWaypoint_Defend_ConflictBaseTeamPatrol.et"
+       m_eGroupType FIRETEAM
+       m_iSpawnDistanceOverride 500
+       m_iDespawnDistanceOverride 600
+       m_fAILimitThreshold 0.95
+      }
+      SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+       "faction affiliation" "US"
+      }
+     }
+     coords -24.344 0.254 15.492
+    }
+    {
+     components {
+      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
+       Enabled 1
+       m_sDefaultWaypointPrefab "{3AB6B883AF54D965}Prefabs/AI/Waypoints/AIWaypoint_Defend_ConflictBaseTeamBackup.et"
+       m_eGroupType FIRETEAM
+       m_fAILimitThreshold 0.85
+      }
+      SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+       "faction affiliation" "US"
+      }
+     }
+     coords 8.221 0.248 5.966
+    }
+   }
+  }
+ }
+ CP_Regina {
+  components {
+   Persistence "{6674812C174B849A}" {
+   }
+   SCR_CampaignMilitaryBaseMapDescriptorComponent "{621EB97024DABAAF}" {
+    MainType "Radio/ Tower"
+    m_GraphLinesData SCR_GraphLinesData "{621EB97024DABAB3}" {
+    }
+   }
+   SCR_CampaignSeizingComponent "{621EB97024DABABE}" {
+    m_iRadius 50
+    m_fMaximumSeizingTime 60
+    m_fMinimumSeizingTime 5
+    m_iMaximumSeizingCharacters 12
+    m_fRespawnCooldownPeriod 20
+    m_bGradualTimerReset 1
+    m_bIgnoreNonPlayableAttackers 1
+    m_bShowNotifications 0
+    m_fExtraTimePerService 45
+   }
+   SCR_CampaignSuppliesComponent "{621EB97024DABABC}" {
+    m_iSupplies 250
+    m_iSuppliesMax 500
+    m_fOperationalRadius 50
+   }
+   SCR_CoverageRadioComponent "{621EB97024DABABA}" {
+    "Turned on" 0
+    Transceivers {
+     RelayTransceiver "{621EB97024DABAB8}" {
+      "Transmitting Range" 1000
+      "Frequency resolution" 1
+     }
+    }
+   }
+   SCR_EditableSystemComponent "{621EB97024DABA87}" {
+    m_EntityType SYSTEM
+    m_UIInfo SCR_EditableDescriptorUIInfo "{621EB97024DABA85}" {
+     Name "#AR-MapLocation_MilitaryBase"
+     Icon "{DD5F23CBB1731598}UI/Textures/Editor/EditableEntities/Systems/EditableEntity_System_Base.edds"
+    }
+    m_EntityInteraction SCR_EditableEntityInteraction "{621EB97024DABA8D}" {
+    }
+    m_bAutoRegister ALWAYS
+    m_Flags 2052
+   }
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+   }
+   SCR_MilitaryBaseAreaMeshComponent "{621EB97024DABA89}" {
+    m_fHeight 30
+    m_vResolution 48
+    m_Material "{E65E61D1541003E2}Assets/Editor/VirtualArea/VirtualArea.emat"
+   }
+   SCR_ResourceComponent "{621EB97024DABA92}" {
+    m_aConsumers {
+     SCR_ResourceConsumer "{621EB97024DABAFB}" {
+      m_sDebugName "Free Building Consumer"
+      m_eResourceRights ALL
+      m_eGeneratorIdentifier DEFAULT
+      m_fResourceRange 150
+      m_fBuyMultiplier 1
+      m_fSellMultiplier 1
+      m_ContainerQueue SCR_ResourceConsumerContainerQueue "{621EB97024DABAF9}" {
+       m_StoragePolicies {
+        SCR_ResourceConsumerStoragePolicy "{621EB97024DABAC7}" {
+         m_StorageQueue SCR_ResourceConsumerContainerStorageQueueExtended "{621EB97024DABAC4}" {
+         }
+         m_eStorageType STORED
+        }
+       }
+      }
+     }
+    }
+    m_aGenerators {
+     SCR_ResourceGenerator "{6646761298C7F125}" {
+      m_sDebugName "Free Building Generator"
+      m_eResourceRights ALL
+      m_fStorageRange 150
+      m_ContainerQueue SCR_ResourceGeneratorContainerQueue "{5D587B897464DC74}" {
+       m_StoragePolicies {
+        SCR_ResourceGeneratorStoragePolicy "{5D587B8960E7515A}" {
+         m_StorageQueue SCR_ResourceGeneratorContainerStorageQueueExtended "{5D587B89639BE45C}" {
+         }
+         m_eStorageType STORED
+        }
+       }
+      }
+      m_aActions {
+       SCR_ResourceGeneratorActionStore "{5D587B89182C6C1A}" {
+       }
+       SCR_ResourceGeneratorActionDropContainers "{5D587B891A968B0C}" {
+       }
+      }
+     }
+    }
+    m_eDebugVisualizationFlags 5
+   }
+   SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
+    m_iRadius 150
+    m_bShowNotifications 0
+    m_bIsControlPoint 1
+    m_bDisableWhenUnusedAsHQ 0
+    m_sBaseName "#AR-Campaign_MapLocation_Regina"
+    m_sBaseNameUpper "#AR-Campaign_MapLocation_Regina-UC"
+    m_fRespawnDelayAfterCaptureSeconds 0
+    m_fSupplyLimit 0.3
+   }
+   RplComponent "{621EB97024DABAD7}" {
+    Streamable Disabled
+   }
+  }
+  coords 7193.323 137.782 2274.595
+  {
+   $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPatrolSpawnpoint_FIA.et" {
+    {
+     components {
+      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
+       Enabled 1
+       m_sDefaultWaypointPrefab "{06B1B14B6DE3C983}Prefabs/AI/Waypoints/AIWaypoint_Defend_ConflictBaseTeamPatrol.et"
+       m_eGroupType FIRETEAM
+      }
+     }
+     coords -3.213 0.216 11.384
+    }
+    {
+     components {
+      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
+       Enabled 1
+       m_sDefaultWaypointPrefab "{3AB6B883AF54D965}Prefabs/AI/Waypoints/AIWaypoint_Defend_ConflictBaseTeamBackup.et"
+       m_eGroupType FIRETEAM
+       m_iSpawnDistanceOverride 200
+       m_iDespawnDistanceOverride 300
+       m_fAILimitThreshold 0.95
+      }
+     }
+     coords -29.126 -0.092 74.099
+     {
+      SCR_DefendWaypoint : "{AAE8882E0DE0761A}Prefabs/AI/Waypoints/AIWaypoint_Defend_Hierarchy.et" {
+       coords 33.558 -1.046 -38.938
+      }
+     }
+    }
+   }
+  }
+ }
+ CP_SaulesIsland {
+  components {
+   Persistence "{6674812C174B849A}" {
+   }
+   SCR_CampaignMilitaryBaseMapDescriptorComponent "{621EB97024DABAAF}" {
+    MainType "Radio/ Tower"
+    m_GraphLinesData SCR_GraphLinesData "{621EB97024DABAB3}" {
+    }
+   }
+   SCR_CampaignSeizingComponent "{621EB97024DABABE}" {
+    m_iRadius 50
+    m_fMaximumSeizingTime 60
+    m_fMinimumSeizingTime 5
+    m_iMaximumSeizingCharacters 12
+    m_fRespawnCooldownPeriod 20
+    m_bGradualTimerReset 1
+    m_bIgnoreNonPlayableAttackers 1
+    m_bCapturingRequiresPlayer 1
+    m_bShowNotifications 0
+    m_fExtraTimePerService 45
+   }
+   SCR_CampaignSuppliesComponent "{621EB97024DABABC}" {
+    m_iSupplies 250
+    m_iSuppliesMax 500
+    m_fOperationalRadius 50
+   }
+   SCR_CoverageRadioComponent "{621EB97024DABABA}" {
+    "Turned on" 0
+    Transceivers {
+     RelayTransceiver "{621EB97024DABAB8}" {
+      "Transmitting Range" 1000
+      "Frequency resolution" 1
+     }
+    }
+   }
+   SCR_EditableSystemComponent "{621EB97024DABA87}" {
+    m_EntityType SYSTEM
+    m_UIInfo SCR_EditableDescriptorUIInfo "{621EB97024DABA85}" {
+     Name "#AR-MapLocation_MilitaryBase"
+     Icon "{DD5F23CBB1731598}UI/Textures/Editor/EditableEntities/Systems/EditableEntity_System_Base.edds"
+    }
+    m_EntityInteraction SCR_EditableEntityInteraction "{621EB97024DABA8D}" {
+    }
+    m_bAutoRegister ALWAYS
+    m_Flags 2052
+   }
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+   }
+   SCR_MilitaryBaseAreaMeshComponent "{621EB97024DABA89}" {
+    m_fHeight 30
+    m_vResolution 48
+    m_Material "{E65E61D1541003E2}Assets/Editor/VirtualArea/VirtualArea.emat"
+   }
+   SCR_ResourceComponent "{621EB97024DABA92}" {
+    m_aConsumers {
+     SCR_ResourceConsumer "{621EB97024DABAFB}" {
+      m_sDebugName "Free Building Consumer"
+      m_eResourceRights ALL
+      m_eGeneratorIdentifier DEFAULT
+      m_fResourceRange 150
+      m_fBuyMultiplier 1
+      m_fSellMultiplier 1
+      m_ContainerQueue SCR_ResourceConsumerContainerQueue "{621EB97024DABAF9}" {
+       m_StoragePolicies {
+        SCR_ResourceConsumerStoragePolicy "{621EB97024DABAC7}" {
+         m_StorageQueue SCR_ResourceConsumerContainerStorageQueueExtended "{621EB97024DABAC4}" {
+         }
+         m_eStorageType STORED
+        }
+       }
+      }
+     }
+    }
+    m_aGenerators {
+     SCR_ResourceGenerator "{6646761298C7F125}" {
+      m_sDebugName "Free Building Generator"
+      m_eResourceRights ALL
+      m_fStorageRange 150
+      m_ContainerQueue SCR_ResourceGeneratorContainerQueue "{5D587B897464DC74}" {
+       m_StoragePolicies {
+        SCR_ResourceGeneratorStoragePolicy "{5D587B8960E7515A}" {
+         m_StorageQueue SCR_ResourceGeneratorContainerStorageQueueExtended "{5D587B89639BE45C}" {
+         }
+         m_eStorageType STORED
+        }
+       }
+      }
+      m_aActions {
+       SCR_ResourceGeneratorActionStore "{5D587B89182C6C1A}" {
+       }
+       SCR_ResourceGeneratorActionDropContainers "{5D587B891A968B0C}" {
+       }
+      }
+     }
+    }
+    m_eDebugVisualizationFlags 5
+   }
+   SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
+    m_iRadius 150
+    m_bShowNotifications 0
+    m_bIsControlPoint 1
+    m_bDisableWhenUnusedAsHQ 0
+    m_sBaseName "#AR-Campaign_MapLocation_Saules"
+    m_sBaseNameUpper "#AR-Campaign_MapLocation_Saules-UC"
+    m_fRespawnDelayAfterCaptureSeconds 0
+    m_fSupplyLimit 0.3
+   }
+   RplComponent "{621EB97024DABAD7}" {
+    Streamable Disabled
+   }
+  }
+  coords 2843.544 7.877 2238.298
+  {
+   $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPatrolSpawnpoint_FIA.et" {
+    {
+     components {
+      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
+       Enabled 1
+       m_sDefaultWaypointPrefab "{06B1B14B6DE3C983}Prefabs/AI/Waypoints/AIWaypoint_Defend_ConflictBaseTeamPatrol.et"
+       m_eGroupType FIRETEAM
+      }
+     }
+     coords -23.376 4.803 17.145
+    }
+    {
+     components {
+      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
+       Enabled 1
+       m_sDefaultWaypointPrefab "{3AB6B883AF54D965}Prefabs/AI/Waypoints/AIWaypoint_Defend_ConflictBaseTeamBackup.et"
+       m_eGroupType FIRETEAM
+      }
+     }
+     coords 12.131 -1.414 3.003
+    }
+   }
+  }
+ }
+ CP_ProvinsTransformerStation {
+  components {
+   Persistence "{6674812C174B849A}" {
+   }
+   SCR_CampaignMilitaryBaseMapDescriptorComponent "{621EB97024DABAAF}" {
+    MainType "Radio/ Tower"
+    m_GraphLinesData SCR_GraphLinesData "{621EB97024DABAB3}" {
+    }
+   }
+   SCR_CampaignSeizingComponent "{621EB97024DABABE}" {
+    m_iRadius 200
+    m_fMaximumSeizingTime 60
+    m_fMinimumSeizingTime 5
+    m_iMaximumSeizingCharacters 12
+    m_fRespawnCooldownPeriod 20
+    m_bGradualTimerReset 1
+    m_bIgnoreNonPlayableAttackers 1
+    m_bShowNotifications 0
+    m_fExtraTimePerService 45
+   }
+   SCR_CampaignSuppliesComponent "{621EB97024DABABC}" {
+    m_iSupplies 250
+    m_iSuppliesMax 500
+    m_fOperationalRadius 50
+   }
+   SCR_CoverageRadioComponent "{621EB97024DABABA}" {
+    "Turned on" 0
+    Transceivers {
+     RelayTransceiver "{621EB97024DABAB8}" {
+      "Transmitting Range" 1000
+      "Frequency resolution" 1
+     }
+    }
+   }
+   SCR_EditableSystemComponent "{621EB97024DABA87}" {
+    m_EntityType SYSTEM
+    m_UIInfo SCR_EditableDescriptorUIInfo "{621EB97024DABA85}" {
+     Name "#AR-MapLocation_MilitaryBase"
+     Icon "{DD5F23CBB1731598}UI/Textures/Editor/EditableEntities/Systems/EditableEntity_System_Base.edds"
+    }
+    m_EntityInteraction SCR_EditableEntityInteraction "{621EB97024DABA8D}" {
+    }
+    m_bAutoRegister ALWAYS
+    m_Flags 2052
+   }
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+   }
+   SCR_MilitaryBaseAreaMeshComponent "{621EB97024DABA89}" {
+    m_fHeight 30
+    m_vResolution 48
+    m_Material "{E65E61D1541003E2}Assets/Editor/VirtualArea/VirtualArea.emat"
+   }
+   SCR_ResourceComponent "{621EB97024DABA92}" {
+    m_aConsumers {
+     SCR_ResourceConsumer "{621EB97024DABAFB}" {
+      m_sDebugName "Free Building Consumer"
+      m_eResourceRights ALL
+      m_eGeneratorIdentifier DEFAULT
+      m_fResourceRange 200
+      m_fBuyMultiplier 1
+      m_fSellMultiplier 1
+      m_ContainerQueue SCR_ResourceConsumerContainerQueue "{621EB97024DABAF9}" {
+       m_StoragePolicies {
+        SCR_ResourceConsumerStoragePolicy "{621EB97024DABAC7}" {
+         m_StorageQueue SCR_ResourceConsumerContainerStorageQueueExtended "{621EB97024DABAC4}" {
+         }
+         m_eStorageType STORED
+        }
+       }
+      }
+     }
+    }
+    m_aGenerators {
+     SCR_ResourceGenerator "{6646761298C7F125}" {
+      m_sDebugName "Free Building Generator"
+      m_eResourceRights ALL
+      m_fStorageRange 200
+      m_ContainerQueue SCR_ResourceGeneratorContainerQueue "{5D587B897464DC74}" {
+       m_StoragePolicies {
+        SCR_ResourceGeneratorStoragePolicy "{5D587B8960E7515A}" {
+         m_StorageQueue SCR_ResourceGeneratorContainerStorageQueueExtended "{5D587B89639BE45C}" {
+         }
+         m_eStorageType STORED
+        }
+       }
+      }
+      m_aActions {
+       SCR_ResourceGeneratorActionStore "{5D587B89182C6C1A}" {
+       }
+       SCR_ResourceGeneratorActionDropContainers "{5D587B891A968B0C}" {
+       }
+      }
+     }
+    }
+    m_eDebugVisualizationFlags 5
+   }
+   SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
+    m_iRadius 200
+    m_bShowNotifications 0
+    m_bIsControlPoint 1
+    m_bDisableWhenUnusedAsHQ 0
+    m_sBaseName "#AR-Campaign_MapLocation_TransformerStation"
+    m_sBaseNameUpper "#AR-Campaign_MapLocation_TransformerStation-UC"
+    m_fRespawnDelayAfterCaptureSeconds 0
+    m_fSupplyLimit 0.3
+   }
+   RplComponent "{621EB97024DABAD7}" {
+    Streamable Disabled
+   }
+  }
+  coords 5610.476 90.375 5892.061
+  angles 0 -24.133 0
+  {
+   GenericEntity {
+    coords 14.688 0.583 -1.086
+    angles 0 94.134 0
+   }
+   $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPatrolSpawnpoint_FIA.et" {
+    {
+     components {
+      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
+       Enabled 1
+       m_sDefaultWaypointPrefab "{3AB6B883AF54D965}Prefabs/AI/Waypoints/AIWaypoint_Defend_ConflictBaseTeamBackup.et"
+       m_eGroupType FIRETEAM
+      }
+     }
+     coords 9.061 2.455 3.003
+    }
+    {
+     components {
+      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
+       Enabled 1
+       m_sDefaultWaypointPrefab "{06B1B14B6DE3C983}Prefabs/AI/Waypoints/AIWaypoint_Defend_ConflictBaseTeamPatrol.et"
+       m_eGroupType FIRETEAM
+       m_iSpawnDistanceOverride 500
+       m_iDespawnDistanceOverride 600
+       m_fAILimitThreshold 0.95
+      }
+     }
+     coords -38.413 -1.653 36.419
+    }
+   }
+  }
+ }
+ CP_SRZ_Spawn {
+  components {
+   Persistence "{6674812C174B849A}" {
+   }
+   SCR_CampaignMilitaryBaseMapDescriptorComponent "{621EB97024DABAAF}" {
+    MainType "Radio/ Tower"
+    m_GraphLinesData SCR_GraphLinesData "{621EB97024DABAB3}" {
+    }
+   }
+   SCR_CampaignSeizingComponent "{621EB97024DABABE}" {
+    m_iRadius 200
+    m_fMaximumSeizingTime 60
+    m_fMinimumSeizingTime 5
+    m_iMaximumSeizingCharacters 12
+    m_fRespawnCooldownPeriod 20
+    m_bGradualTimerReset 1
+    m_bIgnoreNonPlayableAttackers 1
+    m_bShowNotifications 0
+    m_fExtraTimePerService 45
+   }
+   SCR_CampaignSuppliesComponent "{621EB97024DABABC}" {
+    m_iSupplies 250
+    m_iSuppliesMax 500
+    m_fOperationalRadius 50
+   }
+   SCR_CoverageRadioComponent "{621EB97024DABABA}" {
+    "Turned on" 0
+    Transceivers {
+     RelayTransceiver "{621EB97024DABAB8}" {
+      "Transmitting Range" 1000
+      "Frequency resolution" 1
+     }
+    }
+   }
+   SCR_EditableSystemComponent "{621EB97024DABA87}" {
+    m_EntityType SYSTEM
+    m_UIInfo SCR_EditableDescriptorUIInfo "{621EB97024DABA85}" {
+     Name "#AR-MapLocation_MilitaryBase"
+     Icon "{DD5F23CBB1731598}UI/Textures/Editor/EditableEntities/Systems/EditableEntity_System_Base.edds"
+    }
+    m_EntityInteraction SCR_EditableEntityInteraction "{621EB97024DABA8D}" {
+    }
+    m_bAutoRegister ALWAYS
+    m_Flags 2052
+   }
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+   }
+   SCR_MilitaryBaseAreaMeshComponent "{621EB97024DABA89}" {
+    m_fHeight 30
+    m_vResolution 48
+    m_Material "{E65E61D1541003E2}Assets/Editor/VirtualArea/VirtualArea.emat"
+   }
+   SCR_ResourceComponent "{621EB97024DABA92}" {
+    m_aConsumers {
+     SCR_ResourceConsumer "{621EB97024DABAFB}" {
+      m_sDebugName "Free Building Consumer"
+      m_eResourceRights ALL
+      m_eGeneratorIdentifier DEFAULT
+      m_fResourceRange 200
+      m_fBuyMultiplier 1
+      m_fSellMultiplier 1
+      m_ContainerQueue SCR_ResourceConsumerContainerQueue "{621EB97024DABAF9}" {
+       m_StoragePolicies {
+        SCR_ResourceConsumerStoragePolicy "{621EB97024DABAC7}" {
+         m_StorageQueue SCR_ResourceConsumerContainerStorageQueueExtended "{621EB97024DABAC4}" {
+         }
+         m_eStorageType STORED
+        }
+       }
+      }
+     }
+    }
+    m_aGenerators {
+     SCR_ResourceGenerator "{6646761298C7F125}" {
+      m_sDebugName "Free Building Generator"
+      m_eResourceRights ALL
+      m_fStorageRange 200
+      m_ContainerQueue SCR_ResourceGeneratorContainerQueue "{5D587B897464DC74}" {
+       m_StoragePolicies {
+        SCR_ResourceGeneratorStoragePolicy "{5D587B8960E7515A}" {
+         m_StorageQueue SCR_ResourceGeneratorContainerStorageQueueExtended "{5D587B89639BE45C}" {
+         }
+         m_eStorageType STORED
+        }
+       }
+      }
+      m_aActions {
+       SCR_ResourceGeneratorActionStore "{5D587B89182C6C1A}" {
+       }
+       SCR_ResourceGeneratorActionDropContainers "{5D587B891A968B0C}" {
+       }
+      }
+     }
+    }
+    m_eDebugVisualizationFlags 5
+   }
+   SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
+    m_iRadius 200
+    m_bShowNotifications 0
+    m_bIsControlPoint 1
+    m_bDisableWhenUnusedAsHQ 0
+    m_sBaseName "#AR-Campaign_MapLocation_TransformerStation"
+    m_sBaseNameUpper "#AR-Campaign_MapLocation_TransformerStation-UC"
+    m_fRespawnDelayAfterCaptureSeconds 0
+    m_fSupplyLimit 0.3
+   }
+   RplComponent "{621EB97024DABAD7}" {
+    Streamable Disabled
+   }
+  }
+  coords 11699.442 8.594 2216.574
+  angles 0 -24.133 0
+  {
+   GenericEntity {
+    coords 14.688 0.583 -1.086
+    angles 0 94.134 0
+   }
+   SCR_CampaignSpawnPointGroup {
+    components {
+     SCR_MapDescriptorComponent "{621EB97024DABA27}" {
+      VisibleOnMap 0
+      MainType Spawnpoint
+     }
+     RplComponent "{621EB97024DABA22}" {
+      Streamable Disabled
+     }
+     Hierarchy "{621EB97024DABA20}" {
+     }
+    }
+    coords 28.255 0.145 -1.278
+    angles 0 11.095 0
+    m_sFaction ""
+    m_bUseNearbySpawnPositions 1
+    m_fSpawnPositionUsageRange 150
    }
   }
  }
@@ -1322,6 +2472,9 @@ $grp GenericEntity : "{0226331FB6A8249A}Prefabs/Systems/MilitaryBase/ConflictSou
       m_iSpawnDistanceOverride 300
       m_iDespawnDistanceOverride 400
      }
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "USSR"
+     }
     }
     coords -27.219 0.89 -10.114
    }
@@ -1388,149 +2541,6 @@ $grp GenericEntity : "{0226331FB6A8249A}Prefabs/Systems/MilitaryBase/ConflictSou
    }
   }
  }
- SP_T3H_Lancre {
-  components {
-   SCR_CampaignSourceBaseComponent "{621EB97024DABD3C}" {
-    m_sBaseName "#AR-Campaign_MapLocation_Dock_Lancre"
-    m_sBaseNameUpper "#AR-Campaign_MapLocation_Dock_Lancre-UC"
-   }
-  }
-  coords 11658.809 7.841 2176.577
-  angles 0 99.231 0
-  {
-   GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPatrolSpawnpoint_FIA.et" {
-    components {
-     SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
-      m_sDefaultWaypointPrefab "{2FCBE5C76E285A7B}Prefabs/AI/Waypoints/AIWaypoint_DefendSmall.et"
-      m_fAILimitThreshold 0.65
-     }
-    }
-    coords 214.745 0.3 141.329
-    angles 0 -99.231 0
-   }
-   GenericEntity : "{962EB289CF844AA2}Prefabs/Compositions/Slotted/SlotFlatSmall/SupplyCache_S_FIA_06.et" {
-    coords 19.175 -1.588 -1.435
-    angles 0 99.273 0
-    {
-     GenericEntity {
-      ID "5D1ED92199D182AF"
-      coords 0.692 -0.042 4.463
-      angles 0 -4.819 0
-     }
-     GenericEntity {
-      ID "5E3316C6561A64FE"
-      coords -3.158 0.149 -5.722
-      angles 0 -172 0
-      {
-       GenericEntity {
-        ID "5D1ED92C8FCFAAB4"
-        coords 0.001 0.954 0.055
-        angles 1.414 180 0
-       }
-      }
-     }
-     GenericEntity {
-      ID "5D1ED92199D1829B"
-      coords -3.169 0.099 -4.251
-      angles 0 -178.041 0
-     }
-     GenericEntity {
-      ID "5E330D6CD4B41385"
-      coords -2.753 0.076 -3.652
-      angles 1.801 2.88 1.368
-     }
-     GenericEntity {
-      ID "5D45393949376AB5"
-      coords -0.061 0.108 -5.44
-      {
-       GenericEntity {
-        ID "5D4539397A9246E8"
-        coords 1.364 -0.017 0.165
-        angles 0 -0.315 0
-       }
-       GenericEntity {
-        ID "5D4539397A9246EE"
-        coords -1.26 0.011 0.099
-        angles 0 0.367 0
-       }
-      }
-     }
-     GenericEntity {
-      ID "5D1ED92199D1824C"
-      coords 1.663 -0.014 3.785
-      angles 0 51.904 0
-     }
-     GenericEntity {
-      ID "5D1ED92199D1825C"
-      coords 1.56 -0.017 5.113
-      angles 0 -59.899 0
-     }
-     GenericEntity {
-      ID "5D1ED92199D1827B"
-      coords 2.491 0.014 5.423
-     }
-     GenericEntity {
-      ID "5D1ED92199D182E9"
-      coords 3.052 0.059 -4.187
-      angles 0 -10.521 0
-     }
-     GenericEntity {
-      ID "5D1ED92199D182F7"
-      coords 3.071 0.069 -4.995
-      angles 0 -57.298 0
-     }
-     GenericEntity {
-      ID "5D1ED92199D18226"
-      coords 2.235 0.004 4.531
-      angles 0 39.053 0
-     }
-     GenericEntity {
-      ID "5D1ED92199D183D2"
-      coords 3.255 0.027 3.73
-      angles 0 -4.275 0
-     }
-     GenericEntity {
-      ID "5D1ED92199D18124"
-      coords -3.625 0.125 -4.96
-      angles 0 0 -90
-     }
-     GenericEntity {
-      ID "5D1ED92199D182C3"
-      coords -2.588 -0.123 4.523
-     }
-     GenericEntity {
-      ID "5D1ED92199D182D3"
-      coords -4.065 -0.167 4.503
-      angles 0 -4.021 0
-     }
-     GenericEntity {
-      ID "5E5CB30FE628C08D"
-      coords -5.67 -0.134 2.745
-      angles 0 98.24 0
-     }
-     GenericEntity {
-      ID "5E5CB30FE628C0E3"
-      coords 4.728 0.061 -4.979
-      angles 0 -94.637 0
-     }
-     StaticModelEntity {
-      ID "5D1ED92199D18213"
-      coords -5.424 -0.179 3.654
-      angles 0 -81.334 0
-     }
-     StaticModelEntity {
-      ID "5D1ED92199D18266"
-      coords 3.236 0.099 -6.076
-     }
-     StaticModelEntity {
-      ID "5D1ED92199D1823E"
-      coords 3.616 0.043 4.882
-      angles 0 14.646 0
-     }
-    }
-   }
-  }
- }
  SP_T3H_GoatBay {
   components {
    SCR_CampaignSourceBaseComponent "{621EB97024DABD3C}" {
@@ -1541,6 +2551,14 @@ $grp GenericEntity : "{0226331FB6A8249A}Prefabs/Systems/MilitaryBase/ConflictSou
   coords 5803.098 2.962 3533.062
   angles 0 -138.73 0
   {
+   GenericEntity {
+    ID "62388D8F13AD0811"
+    components {
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "USSR"
+     }
+    }
+   }
    GenericEntity : "{1FE6CA907FA552E7}Prefabs/Compositions/Slotted/SlotFlatSmall/SupplyCache_S_FIA_04.et" {
     coords 23.278 -1.201 -21.721
     angles 0 1.504 0
@@ -1605,6 +2623,9 @@ $grp GenericEntity : "{0226331FB6A8249A}Prefabs/Systems/MilitaryBase/ConflictSou
      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
       m_eGroupType FIRETEAM
       m_fAILimitThreshold 0.65
+     }
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "USSR"
      }
     }
     coords -11.865 3.494 67.244
@@ -1747,6 +2768,11 @@ $grp GenericEntity : "{0226331FB6A8249A}Prefabs/Systems/MilitaryBase/ConflictSou
   {
    GenericEntity {
     ID "62388D8F13AD0811"
+    components {
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "USSR"
+     }
+    }
     coords 0 0 10.818
    }
    GenericEntity : "{1FE6CA907FA552E7}Prefabs/Compositions/Slotted/SlotFlatSmall/SupplyCache_S_FIA_04.et" {
@@ -1828,6 +2854,9 @@ $grp GenericEntity : "{0226331FB6A8249A}Prefabs/Systems/MilitaryBase/ConflictSou
       SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
        m_fAILimitThreshold 0.35
       }
+      SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+       "faction affiliation" "USSR"
+      }
      }
      coords 293.923 26.556 -80.045
      angles 0 112.328 0
@@ -1836,6 +2865,9 @@ $grp GenericEntity : "{0226331FB6A8249A}Prefabs/Systems/MilitaryBase/ConflictSou
      components {
       SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
        m_fAILimitThreshold 0.65
+      }
+      SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+       "faction affiliation" "USSR"
       }
      }
      coords -47.411 10.522 -145.684
@@ -1860,6 +2892,9 @@ $grp GenericEntity : "{0226331FB6A8249A}Prefabs/Systems/MilitaryBase/ConflictSou
      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
       m_iSpawnDistanceOverride 300
       m_iDespawnDistanceOverride 400
+     }
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "USSR"
      }
     }
     coords 7.346 3.101 39.271
@@ -1956,6 +2991,9 @@ $grp GenericEntity : "{0226331FB6A8249A}Prefabs/Systems/MilitaryBase/ConflictSou
       m_iSpawnDistanceOverride 200
       m_iDespawnDistanceOverride 300
      }
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "USSR"
+     }
     }
     coords -0.001 -2.626 -14.931
    }
@@ -2042,6 +3080,9 @@ $grp GenericEntity : "{0226331FB6A8249A}Prefabs/Systems/MilitaryBase/ConflictSou
       m_iSpawnDistanceOverride 350
       m_iDespawnDistanceOverride 450
       m_fAILimitThreshold 0.75
+     }
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "USSR"
      }
     }
     coords 39.585 11.527 36.248
@@ -2147,6 +3188,9 @@ $grp GenericEntity : "{0226331FB6A8249A}Prefabs/Systems/MilitaryBase/ConflictSou
        m_iSpawnDistanceOverride 300
        m_iDespawnDistanceOverride 450
        m_fAILimitThreshold 0.75
+      }
+      SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+       "faction affiliation" "USSR"
       }
      }
      coords -58.602 -1.267 -21.885
@@ -5534,12 +6578,23 @@ GenericEntity : "{172DD50ACF177B9E}Prefabs/Props/Military/Furniture/ChairMilitar
 }
 GenericEntity SP_A_EveronAirport : "{1739B43A3702BB84}Prefabs/Systems/MilitaryBase/ConflictSourceBase_Airfield.et" {
  components {
+  SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+   "faction affiliation" "US"
+  }
   SCR_CampaignSourceBaseComponent "{621EB97024DABD3C}" {
    m_sBaseNameUpper "#AR-Campaign_Arland_MapLocation_Airport-UC"
   }
  }
  coords 4943.125 28.594 11793.299
  {
+  GenericEntity {
+   ID "62388D8F13AD0811"
+   components {
+    SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+     "faction affiliation" "US"
+    }
+   }
+  }
   GenericEntity : "{22D2EFA80AC9DBD0}Prefabs/Compositions/Slotted/SlotFlatSmall/SupplyCache_S_FIA_03.et" {
    coords -9.901 0 -18.46
    angles 0 -92.666 0
@@ -5589,6 +6644,9 @@ GenericEntity SP_A_EveronAirport : "{1739B43A3702BB84}Prefabs/Systems/MilitaryBa
       m_iDespawnDistanceOverride 500
       m_fAILimitThreshold 0.85
      }
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "US"
+     }
     }
     coords -17.498 15.428 -2.189
     {
@@ -5606,6 +6664,9 @@ GenericEntity SP_A_EveronAirport : "{1739B43A3702BB84}Prefabs/Systems/MilitaryBa
       m_iDespawnDistanceOverride 500
       m_fAILimitThreshold 0.85
      }
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "US"
+     }
     }
     coords -3.195 7.697 38.932
     {
@@ -5620,6 +6681,9 @@ GenericEntity SP_A_EveronAirport : "{1739B43A3702BB84}Prefabs/Systems/MilitaryBa
       m_eGroupType FIRETEAM
       m_fAILimitThreshold 0.75
      }
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "US"
+     }
     }
     coords -1.505 0.539 -110.659
    }
@@ -5631,6 +6695,9 @@ GenericEntity SP_A_EveronAirport : "{1739B43A3702BB84}Prefabs/Systems/MilitaryBa
       m_iDespawnDistanceOverride 400
       m_fAILimitThreshold 0.95
      }
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "US"
+     }
     }
     coords -17.685 0 11.49
    }
@@ -5641,6 +6708,9 @@ GenericEntity SP_A_EveronAirport : "{1739B43A3702BB84}Prefabs/Systems/MilitaryBa
       m_iSpawnDistanceOverride 200
       m_iDespawnDistanceOverride 300
       m_fAILimitThreshold 0.65
+     }
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "US"
      }
     }
     coords 0.948 -0.178 70.098
@@ -6175,10 +7245,6 @@ $grp GenericEntity : "{22D2EFA80AC9DBD0}Prefabs/Compositions/Slotted/SlotFlatSma
   angles 0 -97.026 0
  }
  {
-  coords 9961.073 2.531 1557.286
-  angles 0 -163.967 0
- }
- {
   coords 880.68 3.038 6078.892
   angles 0 33.929 0
  }
@@ -6261,6 +7327,10 @@ $grp GenericEntity : "{22D2EFA80AC9DBD0}Prefabs/Compositions/Slotted/SlotFlatSma
   coords 7890.57 256.625 4006.571
   angles 0 -51.694 0
  }
+}
+GenericEntity : "{22D2EFA80AC9DBD1}Prefabs/Compositions/Slotted/SlotFlatSmall/SupplyCache_S_US_01.et" {
+ coords 9963.567 2.531 1556.642
+ angles 0 -163.485 0
 }
 $grp GenericEntity : "{24B7F96197053B39}Prefabs/Compositions/Slotted/SlotRoadSmall/Barricade_S_US_01.et" {
  {
@@ -7028,258 +8098,6 @@ $grp GenericEntity : "{2A27606856B8A914}Prefabs/Compositions/Slotted/SlotRoadLar
   }
  }
 }
-$grp GenericEntity : "{2E4F096844CDC14B}Prefabs/Systems/MilitaryBase/ConflictControlPoint.et" {
- CP_LevieMilitaryBase {
-  components {
-   SCR_CampaignSeizingComponent "{621EB97024DABABE}" {
-    m_iRadius 75
-   }
-   SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
-    m_sBaseName "#AR-Campaign_MapLocation_Levie_Base"
-    m_sBaseNameUpper "#AR-Campaign_MapLocation_Levie_Base-UC"
-   }
-  }
-  coords 7500.099 165.496 4302.559
-  angles 0 106.017 0
-  {
-   GenericEntity {
-    ID "622086ACB9D1E3B2"
-    components {
-     SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
-      m_iSpawnDistanceOverride 500
-      m_iDespawnDistanceOverride 600
-      m_fAILimitThreshold 0.95
-     }
-    }
-    coords -24.344 0.254 15.492
-   }
-   GenericEntity {
-    ID "622086ACBB849B49"
-    components {
-     SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
-      m_fAILimitThreshold 0.85
-     }
-    }
-    coords 8.221 0.248 5.966
-   }
-  }
- }
- CP_ProvinsTransformerStation {
-  components {
-   SCR_CampaignSeizingComponent "{621EB97024DABABE}" {
-    m_iRadius 200
-   }
-   SCR_ResourceComponent "{621EB97024DABA92}" {
-    m_aConsumers {
-     SCR_ResourceConsumer "{621EB97024DABAFB}" {
-      m_fResourceRange 200
-     }
-    }
-    m_aGenerators {
-     SCR_ResourceGenerator "{6646761298C7F125}" {
-      m_fStorageRange 200
-     }
-    }
-   }
-   SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
-    m_iRadius 200
-    m_sBaseName "#AR-Campaign_MapLocation_TransformerStation"
-    m_sBaseNameUpper "#AR-Campaign_MapLocation_TransformerStation-UC"
-   }
-  }
-  coords 5610.476 90.375 5892.061
-  angles 0 -24.133 0
-  {
-   GenericEntity {
-    coords 14.688 0.583 -1.086
-    angles 0 94.134 0
-   }
-   GenericEntity {
-    ID "622086ACBB849B49"
-    coords 9.061 2.455 3.003
-   }
-   GenericEntity {
-    ID "622086ACB9D1E3B2"
-    components {
-     SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
-      m_iSpawnDistanceOverride 500
-      m_iDespawnDistanceOverride 600
-      m_fAILimitThreshold 0.95
-     }
-    }
-    coords -38.413 -1.653 36.419
-   }
-   SCR_CampaignSpawnPointGroup {
-    ID "621EB97024DABAFF"
-    coords 28.255 0.145 -1.278
-    angles 0 11.095 0
-   }
-  }
- }
- CP_MontignacTown {
-  components {
-   SCR_CampaignSeizingComponent "{621EB97024DABABE}" {
-    m_iRadius 200
-   }
-   SCR_ResourceComponent "{621EB97024DABA92}" {
-    m_aConsumers {
-     SCR_ResourceConsumer "{621EB97024DABAFB}" {
-      m_fResourceRange 200
-     }
-    }
-    m_aGenerators {
-     SCR_ResourceGenerator "{6646761298C7F125}" {
-      m_fStorageRange 200
-     }
-    }
-   }
-   SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
-    m_iRadius 200
-    m_bSeizedByMajority 1
-    m_sBaseName "#AR-Campaign_MapLocation_Montignac"
-    m_sBaseNameUpper "#AR-Campaign_MapLocation_Montignac-UC"
-   }
-  }
-  coords 4825.609 166.812 7094.843
-  angles 0 -29.632 0
-  {
-   GenericEntity {
-    ID "622086ACB9D1E3B2"
-    components {
-     SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
-      m_iSpawnDistanceOverride 300
-      m_iDespawnDistanceOverride 400
-      m_fAILimitThreshold 0.95
-     }
-    }
-    coords -19.93 -3.97 48.592
-   }
-   GenericEntity {
-    ID "622086ACBB849B49"
-    components {
-     SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
-      m_fAILimitThreshold 0.95
-     }
-    }
-    coords 52.37 -2.178 3.004
-   }
-   SCR_CampaignSpawnPointGroup {
-    ID "621EB97024DABAFF"
-    coords 6.987 -0.156 -9.736
-    angles 0 -90.468 0
-   }
-  }
- }
- CP_CalvaryHill {
-  components {
-   SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
-    m_sBaseName "#AR-Campaign_MapLocation_CalvaryHill"
-    m_sBaseNameUpper "#AR-Campaign_MapLocation_CalvaryHill-UC"
-   }
-  }
-  coords 3505.951 181.91 5817.967
-  angles 0 -40.546 0
-  {
-   GenericEntity {
-    ID "622086ACB9D1E3B2"
-    components {
-     SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
-      m_fAILimitThreshold 0.95
-     }
-    }
-   }
-   GenericEntity {
-    ID "622086ACBB849B49"
-    components {
-     SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
-      m_iSpawnDistanceOverride 500
-      m_iDespawnDistanceOverride 600
-      m_fAILimitThreshold 0.95
-     }
-    }
-    coords 12.131 0.058 3.003
-   }
-  }
- }
- CP_PowerPlant {
-  components {
-   SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
-    m_sBaseName "#AR-Campaign_MapLocation_PowerPlant"
-    m_sBaseNameUpper "#AR-Campaign_MapLocation_PowerPlant-UC"
-   }
-  }
-  coords 5784.08 7.385 9767.163
-  {
-   GenericEntity {
-    ID "622086ACB9D1E3B2"
-    components {
-     SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
-      m_fAILimitThreshold 0.85
-     }
-    }
-    coords -11.474 -1.677 17.145
-   }
-   GenericEntity {
-    ID "622086ACBB849B49"
-    components {
-     SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
-      m_iSpawnDistanceOverride 200
-      m_iDespawnDistanceOverride 300
-      m_fAILimitThreshold 0.95
-     }
-    }
-    coords 59.135 -2.357 -64.179
-   }
-  }
- }
- CP_Regina {
-  components {
-   SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
-    m_sBaseName "#AR-Campaign_MapLocation_Regina"
-    m_sBaseNameUpper "#AR-Campaign_MapLocation_Regina-UC"
-   }
-  }
-  coords 7193.323 137.782 2274.595
-  {
-   GenericEntity {
-    ID "622086ACB9D1E3B2"
-    coords -3.213 0.216 11.384
-   }
-   GenericEntity {
-    ID "622086ACBB849B49"
-    components {
-     SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
-      m_iSpawnDistanceOverride 200
-      m_iDespawnDistanceOverride 300
-      m_fAILimitThreshold 0.95
-     }
-    }
-    coords -29.126 -0.092 74.099
-    {
-     SCR_DefendWaypoint : "{AAE8882E0DE0761A}Prefabs/AI/Waypoints/AIWaypoint_Defend_Hierarchy.et" {
-      coords 33.558 -1.046 -38.938
-     }
-    }
-   }
-   SCR_CampaignSpawnPointGroup {
-    ID "621EB97024DABAFF"
-    angles 1.887 -3.215 1.686
-   }
-  }
- }
- CP_SaulesIsland {
-  components {
-   SCR_CampaignSeizingComponent "{621EB97024DABABE}" {
-    m_bCapturingRequiresPlayer 1
-   }
-   SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
-    m_sBaseName "#AR-Campaign_MapLocation_Saules"
-    m_sBaseNameUpper "#AR-Campaign_MapLocation_Saules-UC"
-   }
-  }
-  coords 2843.544 7.877 2238.298
- }
-}
 $grp GenericEntity : "{2EA9E10F2E9C0A36}Prefabs/MP/Campaign/SupplyDepots/SupplyCache_S_FIA_04_Campaign_HQC.et" {
  {
   coords 4852.334 52.946 5719.825
@@ -7429,6 +8247,9 @@ MusicManager : "{359452CCDBDD03F5}Prefabs/Sounds/Music/MusicManager_Campaign.et"
 $grp GenericEntity : "{3772B47BCF3C62FB}Prefabs/Systems/MilitaryBase/ConflictBase_MOB.et" {
  StartingPos05 {
   components {
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+    "faction affiliation" "US"
+   }
    SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
     m_iRegularSuppliesIncomeBase 400
    }
@@ -7438,6 +8259,9 @@ $grp GenericEntity : "{3772B47BCF3C62FB}Prefabs/Systems/MilitaryBase/ConflictBas
  }
  StartingPos07 {
   components {
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+    "faction affiliation" "US"
+   }
    SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
     m_iRegularSuppliesIncomeBase 350
    }
@@ -7447,6 +8271,9 @@ $grp GenericEntity : "{3772B47BCF3C62FB}Prefabs/Systems/MilitaryBase/ConflictBas
  }
  StartingPos09 {
   components {
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+    "faction affiliation" "US"
+   }
    SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
     m_iRegularSuppliesIncomeBase 200
    }
@@ -7456,6 +8283,9 @@ $grp GenericEntity : "{3772B47BCF3C62FB}Prefabs/Systems/MilitaryBase/ConflictBas
  }
  StartingPos12 {
   components {
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+    "faction affiliation" "US"
+   }
    SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
     m_iRegularSuppliesIncomeBase 300
    }
@@ -7465,6 +8295,9 @@ $grp GenericEntity : "{3772B47BCF3C62FB}Prefabs/Systems/MilitaryBase/ConflictBas
  }
  StartingPos14 {
   components {
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+    "faction affiliation" "US"
+   }
    SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
     m_iRegularSuppliesIncomeBase 200
    }
@@ -7473,15 +8306,28 @@ $grp GenericEntity : "{3772B47BCF3C62FB}Prefabs/Systems/MilitaryBase/ConflictBas
   angles 0 -106.49 0
  }
  StartingPos15 {
+  components {
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+    "faction affiliation" "US"
+   }
+  }
   coords 2539.377 50.218 7303.734
   angles 0 62.186 0
  }
  StartingPos19 {
+  components {
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+    "faction affiliation" "US"
+   }
+  }
   coords 2745.402 11.616 4032.816
   angles 0 -106.784 0
  }
  StartingPos21 {
   components {
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+    "faction affiliation" "US"
+   }
    SCR_CampaignMilitaryBaseComponent "{621EB97024DABD3C}" {
     m_iRegularSuppliesIncomeBase 750
    }
@@ -11853,6 +12699,9 @@ $grp StaticModelEntity : "{8B7B5323534404A7}Prefabs/Structures/Military/Fortific
 $grp GenericEntity : "{8BEE4B0606893CDF}Prefabs/Systems/MilitaryBase/ConflictSourceBase_T1Harbor.et" {
  SP_T1H_StPierre {
   components {
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+    "faction affiliation" "US"
+   }
    SCR_CampaignSourceBaseComponent "{621EB97024DABD3C}" {
     m_sBaseName "#AR-Campaign_MapLocation_Harbour_StPierre"
     m_sBaseNameUpper "#AR-Campaign_MapLocation_Harbour_StPierre-UC"
@@ -11861,12 +12710,39 @@ $grp GenericEntity : "{8BEE4B0606893CDF}Prefabs/Systems/MilitaryBase/ConflictSou
   coords 9963.828 2.838 1523.414
   angles 0 -7.886 0
   {
+   GenericEntity {
+    ID "62388D8F57B666BB"
+    components {
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "US"
+     }
+    }
+   }
+   GenericEntity {
+    ID "62388D8FCFE45684"
+    components {
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "US"
+     }
+    }
+   }
+   GenericEntity {
+    ID "62388D8F13AD0811"
+    components {
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "US"
+     }
+    }
+   }
    $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPatrolSpawnpoint_FIA.et" {
     {
      components {
       SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
        m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
        m_fAILimitThreshold 0.65
+      }
+      SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+       "faction affiliation" "US"
       }
      }
      coords 2.601 1.33 111.843
@@ -11879,6 +12755,9 @@ $grp GenericEntity : "{8BEE4B0606893CDF}Prefabs/Systems/MilitaryBase/ConflictSou
        m_eGroupType FIRETEAM
        m_fAILimitThreshold 0.85
       }
+      SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+       "faction affiliation" "US"
+      }
      }
      coords 115.098 -0.307 18.443
      angles 0 7.886 0
@@ -11888,6 +12767,9 @@ $grp GenericEntity : "{8BEE4B0606893CDF}Prefabs/Systems/MilitaryBase/ConflictSou
       SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
        m_eGroupType FIRETEAM
        m_fAILimitThreshold 0.85
+      }
+      SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+       "faction affiliation" "US"
       }
      }
      coords -74.015 -0.301 22.562
@@ -11904,6 +12786,9 @@ $grp GenericEntity : "{8BEE4B0606893CDF}Prefabs/Systems/MilitaryBase/ConflictSou
        }
        m_bRequireAllIncludedLabels 1
       }
+      SCR_FactionAffiliationComponent "{5D5E85F93E96E088}" {
+       "faction affiliation" "US"
+      }
      }
      coords 85.678 -0.15 53.721
      angles 0 24.339 0
@@ -11916,6 +12801,9 @@ $grp GenericEntity : "{8BEE4B0606893CDF}Prefabs/Systems/MilitaryBase/ConflictSou
         TRAIT_AMPHIBIOUS
        }
        m_bRequireAllIncludedLabels 1
+      }
+      SCR_FactionAffiliationComponent "{5D5E85F93E96E088}" {
+       "faction affiliation" "US"
       }
      }
      coords 92.849 -0.134 49.182
@@ -11930,6 +12818,9 @@ $grp GenericEntity : "{8BEE4B0606893CDF}Prefabs/Systems/MilitaryBase/ConflictSou
        }
        m_bRequireAllIncludedLabels 1
       }
+      SCR_FactionAffiliationComponent "{5D5E85F93E96E088}" {
+       "faction affiliation" "US"
+      }
      }
      coords 98.574 -0.037 45.5
      angles 0 34.21 0
@@ -11943,6 +12834,9 @@ $grp GenericEntity : "{8BEE4B0606893CDF}Prefabs/Systems/MilitaryBase/ConflictSou
        }
        m_bRequireAllIncludedLabels 1
       }
+      SCR_FactionAffiliationComponent "{5D5E85F93E96E088}" {
+       "faction affiliation" "US"
+      }
      }
      coords 103.898 -0.037 40.689
      angles 0 -150.72 0
@@ -11955,6 +12849,9 @@ $grp GenericEntity : "{8BEE4B0606893CDF}Prefabs/Systems/MilitaryBase/ConflictSou
         TRAIT_REPAIRING
        }
       }
+      SCR_FactionAffiliationComponent "{5D5E85F93E96E088}" {
+       "faction affiliation" "US"
+      }
      }
      coords -73.677 -0.307 -4.654
      angles 0 0.759 0
@@ -11964,6 +12861,9 @@ $grp GenericEntity : "{8BEE4B0606893CDF}Prefabs/Systems/MilitaryBase/ConflictSou
  }
  SP_T1H_StPhillipe {
   components {
+   SCR_FactionAffiliationComponent "{621EB97024DABA88}" {
+    "faction affiliation" "US"
+   }
    SCR_CampaignSourceBaseComponent "{621EB97024DABD3C}" {
     m_sBaseName "#AR-Campaign_MapLocation_Harbour_StPhillipe"
     m_sBaseNameUpper "#AR-Campaign_MapLocation_Harbour_StPhillipe-UC"
@@ -11978,6 +12878,9 @@ $grp GenericEntity : "{8BEE4B0606893CDF}Prefabs/Systems/MilitaryBase/ConflictSou
      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
       m_fAILimitThreshold 0.65
      }
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "US"
+     }
     }
     coords 36.399 1.344 18.366
    }
@@ -11986,6 +12889,9 @@ $grp GenericEntity : "{8BEE4B0606893CDF}Prefabs/Systems/MilitaryBase/ConflictSou
     components {
      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
       m_fAILimitThreshold 0.65
+     }
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "US"
      }
     }
     coords 25.096 0.098 -70.381
@@ -12008,6 +12914,11 @@ $grp GenericEntity : "{8BEE4B0606893CDF}Prefabs/Systems/MilitaryBase/ConflictSou
    }
    GenericEntity {
     ID "62388D8F13AD0811"
+    components {
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "US"
+     }
+    }
     coords 32.594 0.018 15.6
     {
      $grp SCR_AIWaypoint : "{FBA8DC8FDA0E770D}Prefabs/AI/Waypoints/AIWaypoint_Patrol_Hierarchy.et" {
@@ -12087,6 +12998,9 @@ $grp GenericEntity : "{8BEE4B0606893CDF}Prefabs/Systems/MilitaryBase/ConflictSou
        m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
        m_eGroupType SQUAD_RIFLE
       }
+      SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+       "faction affiliation" "US"
+      }
      }
      coords 55.068 0.2 17.513
      angles 0 2.134 0
@@ -12097,6 +13011,9 @@ $grp GenericEntity : "{8BEE4B0606893CDF}Prefabs/Systems/MilitaryBase/ConflictSou
        m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
        m_eGroupType PARTISAN_SNIPER
        m_fAILimitThreshold 0.75
+      }
+      SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+       "faction affiliation" "US"
       }
      }
      coords 52.286 8.454 -24.842
@@ -12291,6 +13208,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_fAILimitThreshold 0.85
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3459.744 172.391 5736.595
  }
@@ -12299,6 +13219,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_fAILimitThreshold 0.75
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 3429.11 173.421 5784.316
@@ -12310,6 +13233,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_fAILimitThreshold 0.75
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3441.682 175.144 5838.972
   angles 0 40.546 0
@@ -12319,6 +13245,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_fAILimitThreshold 0.85
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 3505.059 175.448 5877.306
@@ -12330,6 +13259,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_fAILimitThreshold 0.85
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3575.249 175.53 5832.124
   angles 0 40.546 0
@@ -12340,6 +13272,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_fAILimitThreshold 0.75
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3577.574 172.181 5768.84
   angles 0 40.546 0
@@ -12349,6 +13284,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_fAILimitThreshold 0.85
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 3518.214 175.4 5756.531
@@ -12361,6 +13299,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType TEAM_MG
     m_fAILimitThreshold 0.75
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3469.563 176.437 5773.016
   angles 0 40.546 0
@@ -12370,6 +13311,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_sDefaultWaypointPrefab "{3AB6B883AF54D965}Prefabs/AI/Waypoints/AIWaypoint_Defend_ConflictBaseTeamBackup.et"
     m_eGroupType SQUAD_RIFLE
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 3516.794 181.44 5800.48
@@ -12381,6 +13325,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType TEAM_AT
     m_fAILimitThreshold 0.75
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3532.095 180.703 5834.645
  }
@@ -12390,6 +13337,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.85
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 3580.456 173.227 5823.977
@@ -12401,6 +13351,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.95
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3495.847 178.38 5774.984
   angles 0 40.546 0
@@ -12410,6 +13363,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_fAILimitThreshold 0.85
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 7535.17 166.844 4195.898
@@ -12422,6 +13378,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.85
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7531.713 163.988 4394.906
  }
@@ -12431,15 +13390,21 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_fAILimitThreshold 0.65
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7580.72 171.303 4372.655
  }
- {
+ AmbientPatrolSpawnpoint_US_50 {
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.95
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "US"
    }
   }
   coords 7467.492 172.085 4262.265
@@ -12457,6 +13422,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.95
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7502.677 170.025 4331.725
  }
@@ -12467,6 +13435,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 200
     m_iDespawnDistanceOverride 300
     m_fAILimitThreshold 0.75
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 7581.612 166.914 4286.079
@@ -12479,6 +13450,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 300
     m_fAILimitThreshold 0.95
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7422.893 162.369 4364.352
  }
@@ -12489,6 +13463,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 300
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.85
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 7398.572 163.152 4270.275
@@ -12501,6 +13478,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 500
     m_fAILimitThreshold 0.85
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7554.619 166.844 4189.416
  }
@@ -12510,6 +13490,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.85
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4859.836 166.272 6908.197
@@ -12523,6 +13506,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 500
     m_fAILimitThreshold 0.75
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4694.837 162.617 6937.534
  }
@@ -12534,6 +13520,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 500
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.75
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4791.313 164.203 7249.918
@@ -12547,6 +13536,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 300
     m_fAILimitThreshold 0.85
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4868.203 168.33 6926.255
  }
@@ -12558,6 +13550,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.85
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4791.495 163.717 7114.211
  }
@@ -12567,6 +13562,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType SQUAD_RIFLE
     m_iSpawnDistanceOverride 500
     m_iDespawnDistanceOverride 600
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4696.378 157.606 7195.667
@@ -12607,6 +13605,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.85
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4761.559 169.553 6994.91
  }
@@ -12617,6 +13618,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.85
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4910.238 171.977 7021.457
  }
@@ -12626,6 +13630,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 300
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.65
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4673.983 160.29 7088.804
@@ -12642,6 +13649,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 300
     m_fAILimitThreshold 0.75
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4818.647 164.127 7145.289
  }
@@ -12653,6 +13663,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 250
     m_fAILimitThreshold 0.95
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4765.323 165.992 7051.392
  }
@@ -12662,6 +13675,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 150
     m_iDespawnDistanceOverride 250
     m_fAILimitThreshold 0.85
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4709.5 160.961 7129.219
@@ -12678,6 +13694,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 500
     m_iDespawnDistanceOverride 600
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4744.179 164.416 6983.017
   {
@@ -12686,7 +13705,7 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    }
   }
  }
- {
+ CP_PowerPlant_AmbientPatrolSpawnpoint_USSR_2 {
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_sDefaultWaypointPrefab "{2FCBE5C76E285A7B}Prefabs/AI/Waypoints/AIWaypoint_DefendSmall.et"
@@ -12700,11 +13719,14 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    }
   }
  }
- {
+ CP_PowerPlant_AmbientPatrolSpawnpoint_USSR_1 {
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_eGroupType FIRETEAM
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5798.705 33.736 9787.435
@@ -12720,10 +13742,13 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType TEAM_AT
     m_fAILimitThreshold 0.75
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5838.303 4.562 9812.532
  }
- {
+ CP_PowerPlant_AmbientPatrolSpawnpoint_USSR_3 {
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_sDefaultWaypointPrefab "{2FCBE5C76E285A7B}Prefabs/AI/Waypoints/AIWaypoint_DefendSmall.et"
@@ -12731,6 +13756,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 100
     m_iDespawnDistanceOverride 200
     m_fAILimitThreshold 0.85
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5804.424 8.931 9786.994
@@ -12749,6 +13777,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 250
     m_fAILimitThreshold 0.95
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5808.604 5.132 9792.789
  }
@@ -12757,6 +13788,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType SQUAD_RIFLE
     m_fAILimitThreshold 0.75
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5754.868 8.471 9748.474
@@ -12768,6 +13802,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 350
     m_iDespawnDistanceOverride 450
     m_fAILimitThreshold 0.65
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5887.568 4.562 9726.602
@@ -12781,6 +13818,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 350
     m_fAILimitThreshold 0.75
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5874.559 3.964 9788.057
  }
@@ -12789,6 +13829,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_fAILimitThreshold 0.85
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5768.854 101.349 5945.279
@@ -12800,6 +13843,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.85
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5777.642 104.452 5960.28
  }
@@ -12808,6 +13854,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_fAILimitThreshold 0.75
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5632.407 86.911 5792.843
@@ -12818,6 +13867,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.85
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5457.366 84.607 5873.205
@@ -12831,6 +13883,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.75
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5443.438 95.08 6131.254
  }
@@ -12842,6 +13897,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 350
     m_iDespawnDistanceOverride 450
     m_fAILimitThreshold 0.85
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5560.782 91.227 5969.707
@@ -12855,6 +13913,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 350
     m_fAILimitThreshold 0.95
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5608.38 90.776 5851.254
  }
@@ -12864,6 +13925,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_fAILimitThreshold 0.85
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5399.222 88.469 5996.096
  }
@@ -12871,6 +13935,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.85
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 7089.729 150.614 2221.605
@@ -12880,6 +13947,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.85
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7059.029 151.124 2332.56
  }
@@ -12888,6 +13958,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.85
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7179.27 137.268 2413.183
  }
@@ -12895,6 +13968,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.85
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 7173.356 139.606 2248.63
@@ -12907,6 +13983,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 500
     m_fAILimitThreshold 0.95
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7245.361 136.955 2332.181
  }
@@ -12914,6 +13993,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType SQUAD_RIFLE
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 7154.653 138.433 2324.154
@@ -12926,6 +14008,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 550
     m_fAILimitThreshold 0.75
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7219.552 137.374 2395.203
  }
@@ -12937,6 +14022,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 450
     m_fAILimitThreshold 0.85
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7251.466 136.542 2205.941
  }
@@ -12945,6 +14033,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_iSpawnDistanceOverride 400
     m_iDespawnDistanceOverride 500
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 2725.053 8.133 2227.41
@@ -12955,6 +14046,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 400
     m_iDespawnDistanceOverride 500
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 2711.992 4.635 2062.878
  }
@@ -12963,6 +14057,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_iSpawnDistanceOverride 400
     m_iDespawnDistanceOverride 500
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 2799.913 8.832 1828.771
@@ -12973,6 +14070,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 400
     m_iDespawnDistanceOverride 500
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3105.651 21.908 1850.189
  }
@@ -12981,6 +14081,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_iSpawnDistanceOverride 700
     m_iDespawnDistanceOverride 800
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 3201.176 9.337 2099.082
@@ -12991,6 +14094,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 400
     m_iDespawnDistanceOverride 500
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3076.62 8.832 2234.808
  }
@@ -12999,6 +14105,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_iSpawnDistanceOverride 700
     m_iDespawnDistanceOverride 800
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 3057.101 7.32 2288.036
@@ -13009,6 +14118,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 700
     m_iDespawnDistanceOverride 800
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3021.911 6.687 2318.081
  }
@@ -13017,6 +14129,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_iSpawnDistanceOverride 600
     m_iDespawnDistanceOverride 700
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 2950.284 5.759 2379.298
@@ -13027,6 +14142,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 700
     m_iDespawnDistanceOverride 800
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 2898.15 6.622 2368.546
  }
@@ -13035,6 +14153,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_iSpawnDistanceOverride 400
     m_iDespawnDistanceOverride 500
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 2762.702 5.199 2380.061
@@ -13045,6 +14166,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 400
     m_iDespawnDistanceOverride 500
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 2837.014 8.359 2262.34
  }
@@ -13054,6 +14178,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType FIRETEAM
     m_iSpawnDistanceOverride 400
     m_iDespawnDistanceOverride 500
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 2892.621 7.049 2194.863
@@ -13066,6 +14193,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 300
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 7359.477 9.96 6673.104
@@ -13085,6 +14215,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType PARTISAN_SNIPER
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 1265.273 51.879 6299.734
@@ -13107,6 +14240,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 350
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5064.537 14.846 3987.609
  }
@@ -13119,6 +14255,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4918.985 44.314 11787.571
  }
@@ -13126,6 +14265,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 7446.37 162.753 4365.29
@@ -13150,6 +14292,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3894.304 15.704 8506.065
  }
@@ -13158,14 +14303,20 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5033.074 42.077 8999.515
  }
- {
+ AmbientPatrolSpawnpoint_USSR_ {
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 1292.724 37.716 6038.14
@@ -13201,6 +14352,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType SQUAD_RIFLE
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5193.95 16.077 4017.727
  }
@@ -13209,6 +14363,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4953.892 28.38 11979.468
@@ -13239,6 +14396,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType PARTISAN_SNIPER
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7468.462 172.085 4268.806
  }
@@ -13249,6 +14409,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 300
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 3253.765 142.239 5680.672
@@ -13277,6 +14440,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3901.461 15.323 8434.833
  }
@@ -13287,6 +14453,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 500
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 6877.277 67.435 8640.186
@@ -13324,6 +14493,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 350
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5344.747 27.021 8359.466
  }
@@ -13331,6 +14503,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4380.505 56.613 6164.929
@@ -13342,6 +14517,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 200
     m_iDespawnDistanceOverride 300
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5600.862 27.613 9814.047
@@ -13356,6 +14534,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4410.875 63.179 4966.041
  }
@@ -13364,6 +14545,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType PARTISAN_TEAM
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 3308.521 115.634 4395
@@ -13376,6 +14560,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7052.374 120.102 6033.31
  }
@@ -13386,6 +14573,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 300
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5777.584 215.562 7046.616
@@ -13414,6 +14604,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5281.338 59.783 5409.321
  }
@@ -13424,6 +14617,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 200
     m_iDespawnDistanceOverride 300
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4127.766 39.89 7749.211
@@ -13445,6 +14641,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 300
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7541.389 84.499 5507.414
   {
@@ -13461,6 +14660,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 2619.037 92.622 5403.882
  }
@@ -13472,6 +14674,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 350
     m_fAILimitThreshold 0.36
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4534.489 18.25 9551.688
  }
@@ -13480,6 +14685,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType SQUAD_RIFLE
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5010.98 39.037 9051.135
@@ -13508,6 +14716,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 200
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 9216.872 61.053 2059.127
   {
@@ -13526,6 +14737,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.56
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3084.362 102.814 6232.226
   {
@@ -13542,6 +14756,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 500
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5859.457 236.001 7256.802
  }
@@ -13553,6 +14770,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 500
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7679.219 341.214 3058.546
  }
@@ -13561,6 +14781,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 8542.327 131.824 3372.792
@@ -13572,6 +14795,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 500
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 8191.141 217.871 4119.876
@@ -13597,32 +14823,20 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 250
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 10817.625 11.094 1532.585
  }
  {
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
-    m_fAILimitThreshold 0.33
-   }
-  }
-  coords 11666.426 4.726 2109.413
-  {
-   $grp SCR_AIWaypoint : "{FBA8DC8FDA0E770D}Prefabs/AI/Waypoints/AIWaypoint_Patrol_Hierarchy.et" {
-    {
-     coords 22.229 2.833 177.186
-    }
-    {
-     coords -1.644 0.355 0.302
-    }
-   }
-  }
- }
- {
-  components {
-   SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType PARTISAN_SNIPER
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 9317.226 229.764 1163.233
@@ -13633,6 +14847,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 10364.765 34.596 382.235
  }
@@ -13640,6 +14857,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.63
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 8864.671 144.165 3197.527
@@ -13655,6 +14875,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.85
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 8100.73 223.219 4160.623
  }
@@ -13664,6 +14887,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_sDefaultWaypointPrefab "{2FCBE5C76E285A7B}Prefabs/AI/Waypoints/AIWaypoint_DefendSmall.et"
     m_eGroupType PARTISAN_SNIPER
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 6464.559 97.254 5847.924
@@ -13676,6 +14902,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5222.404 78.164 5027.482
  }
@@ -13685,6 +14914,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_sDefaultWaypointPrefab "{2FCBE5C76E285A7B}Prefabs/AI/Waypoints/AIWaypoint_DefendSmall.et"
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4731.743 74.531 4402.22
@@ -13702,6 +14934,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 550
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4530.497 65.103 6306.161
   {
@@ -13718,6 +14953,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3788.699 115.284 4964.143
   {
@@ -13733,6 +14971,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 450
     m_iDespawnDistanceOverride 550
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 3043.762 118.563 5216.974
@@ -13754,6 +14995,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 450
     m_iDespawnDistanceOverride 550
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 2414.695 41.75 6388.086
@@ -13777,6 +15021,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType TEAM_SNIPER
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5362.213 18.633 9944.231
   {
@@ -13798,6 +15045,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 450
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5252.574 38.666 11352.559
  }
@@ -13809,6 +15059,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 300
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4869.346 111.136 8133.268
  }
@@ -13818,6 +15071,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 300
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5021.211 26.283 9972.448
@@ -13838,6 +15094,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4924.061 36.194 9172.427
   angles 0 70.931 0
@@ -13849,6 +15108,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 450
     m_iDespawnDistanceOverride 550
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4715.884 15.185 9828.09
@@ -13863,6 +15125,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4560.725 28.296 10502.947
   angles 0 -20.38 0
@@ -13874,6 +15139,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 500
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5261.388 26.051 9374.144
@@ -13895,6 +15163,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5382.052 10.531 8732.01
@@ -13925,6 +15196,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType TEAM_MG
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4716.721 128.651 8102.617
  }
@@ -13932,6 +15206,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 9329.498 84.486 2225.195
@@ -13953,6 +15230,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 9107.287 73.552 2073.585
@@ -13977,6 +15257,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 8040.518 233.334 3914.745
   {
@@ -13998,6 +15281,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_bPickRandomGroupType 1
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 7891.401 256.247 4046.83
@@ -14028,6 +15314,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 250
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 6717.853 18.021 4591.681
  }
@@ -14039,6 +15328,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3423.665 119.306 4974.776
  }
@@ -14048,6 +15340,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 400
     m_iDespawnDistanceOverride 500
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 2392.061 113.944 5487.462
@@ -14078,6 +15373,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 400
     m_iDespawnDistanceOverride 500
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 2547.969 88.165 5171.51
@@ -14111,6 +15409,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 200
     m_iDespawnDistanceOverride 300
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 3000.55 121.982 5495.358
@@ -14148,6 +15449,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 500
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3413.177 120.303 4952.403
   {
@@ -14178,6 +15482,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4452.994 59.827 6270.025
   {
@@ -14200,6 +15507,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4638.017 160.411 6915.8
  }
@@ -14211,6 +15521,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 450
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4733.842 162.499 6998.693
  }
@@ -14219,6 +15532,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4751.167 160.967 7153.148
@@ -14231,6 +15547,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 450
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4787.12 167.714 6918.276
  }
@@ -14239,6 +15558,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4849.31 167.196 6917.554
@@ -14249,6 +15571,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4879.684 170.98 7036.141
  }
@@ -14257,6 +15582,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType TEAM_MG
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 7807.202 139.071 4963.825
@@ -14271,6 +15599,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType TEAM_AT
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 9459.021 42.516 1856.741
@@ -14290,6 +15621,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 450
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 8655.35 115.541 3150.607
   angles -0.244 132.966 0.185
@@ -14307,6 +15641,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 500
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 8116.673 221.732 4133.781
@@ -14326,6 +15663,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5966.546 95.324 5854.968
   angles -0.18 109.406 0.302
@@ -14341,6 +15681,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType TEAM_AT
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4641.198 111.319 8237.273
@@ -14358,6 +15701,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType TEAM_AT
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4563.67 21.323 9752.998
   angles 1.858 4.758 -0.743
@@ -14374,6 +15720,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4916.885 27.73 11555.82
   angles 0 165.665 0
@@ -14385,6 +15734,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 550
     m_iDespawnDistanceOverride 650
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 6775.749 68.892 4860.615
@@ -14401,6 +15753,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType TEAM_AT
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5872.525 14.2 4363.19
@@ -14420,6 +15775,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5207.141 74.71 5085.822
   angles -4.68 -35.194 1.113
@@ -14435,6 +15793,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType SQUAD_RIFLE
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 3764.533 115.143 4983.671
@@ -14454,6 +15815,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 6888.915 132.769 7037.478
   angles 3.655 -96.514 0.482
@@ -14470,6 +15834,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType TEAM_MG_ELITE
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5624.222 214.068 7089.961
   angles -7.165 -79.122 -0.469
@@ -14485,6 +15852,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType TEAM_AT
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 2982.019 28.551 6955.078
@@ -14504,6 +15874,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4033.818 112.678 6686.873
   angles 8.856 91.417 1.103
@@ -14520,6 +15893,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType SQUAD_RIFLE
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 1521.799 53.757 5967.59
   angles 0.891 89.781 -0.899
@@ -14535,6 +15911,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType SQUAD_RIFLE
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 2111.386 109.675 5420.088
@@ -14554,6 +15933,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 8666.516 119.832 2720.916
   angles -1.964 164.397 -0.38
@@ -14569,6 +15951,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType TEAM_AT
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5096.74 38.078 10424.67
@@ -14633,6 +16018,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType TEAM_AT
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4962.785 28.873 10631.666
   angles 1.124 162.366 0.582
@@ -14649,6 +16037,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType SQUAD_RIFLE
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5357.991 18.987 9974.426
   angles -1.986 -70.464 0.245
@@ -14660,6 +16051,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 350
     m_iDespawnDistanceOverride 450
     m_fAILimitThreshold 0.76
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 8039.816 32.982 1426.49
@@ -14675,6 +16069,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 300
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 7459.137 127.305 2178.399
@@ -14700,6 +16097,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 450
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 8449.144 189.718 2690.017
  }
@@ -14708,6 +16108,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType PARTISAN_TEAM
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "US"
    }
   }
   coords 9329.276 196.852 1142.615
@@ -14754,6 +16157,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7093.684 156.588 2077.68
   {
@@ -14779,6 +16185,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 350
     m_iDespawnDistanceOverride 450
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 7563.323 195.156 2523.088
@@ -14810,6 +16219,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 6927.301 59.149 3642.677
   {
@@ -14824,6 +16236,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 500
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 11243.326 16.744 2739.2
@@ -14878,6 +16293,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 9448.576 326.595 3907.756
   {
@@ -14904,6 +16322,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 9278.509 9.207 5132.965
   {
@@ -14929,6 +16350,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType PARTISAN_SNIPER
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7453.206 23.383 6695.645
   {
@@ -14947,6 +16371,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 500
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 6495.759 168.117 7577.241
@@ -14974,6 +16401,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 6370.154 74.126 8459.67
   {
@@ -15000,6 +16430,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 450
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5608.667 69.549 8162.819
   {
@@ -15023,6 +16456,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 250
     m_iDespawnDistanceOverride 350
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4168.824 37.78 7793.855
@@ -15051,6 +16487,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3800.875 59.781 7040.963
   {
@@ -15064,6 +16503,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType PARTISAN_TEAM
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4064.88 23.542 9016.972
@@ -15089,6 +16531,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3868.777 14.082 7859.938
   {
@@ -15113,6 +16558,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 450
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 2915.593 86.941 6381.577
  }
@@ -15122,6 +16570,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 450
     m_iDespawnDistanceOverride 550
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 3060.843 26.079 6958.682
@@ -15151,6 +16602,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 650
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 3785.455 158.399 4188.996
  }
@@ -15161,6 +16615,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 500
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 2637.511 64.556 4726.806
@@ -15188,6 +16645,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 6002.668 96.421 5295.934
   {
@@ -15213,6 +16673,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 300
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 7460.454 173.273 4126.067
@@ -15245,6 +16708,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.95
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7086.521 129.828 3697.206
   {
@@ -15258,6 +16724,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType TEAM_MG
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4463.99 10.937 11284.336
@@ -15286,6 +16755,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 9689.182 13.159 1541.96
   {
@@ -15312,6 +16784,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "US"
    }
   }
   coords 9848.209 7.482 1614.384
@@ -15343,6 +16818,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 10323.226 15.01 1664.405
  }
@@ -15353,6 +16831,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 300
     m_iDespawnDistanceOverride 400
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "US"
    }
   }
   coords 9921.629 2.531 1579.286
@@ -15367,6 +16848,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType TEAM_MG
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 9453.916 42.516 1851.122
@@ -15383,6 +16867,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType TEAM_SNIPER
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 8808.477 124.262 3083.607
@@ -15401,6 +16888,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType PARTISAN_SNIPER
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7688.413 377.924 3057.468
  }
@@ -15408,6 +16898,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 6778.214 69.073 4848.886
@@ -15425,6 +16918,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType FIRETEAM
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 6780.158 69.165 4847.886
   angles 2.409 117.21 -0.772
@@ -15441,6 +16937,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType PARTISAN_TEAM
     m_fAILimitThreshold 0.66
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 4437.845 63.179 4969.825
  }
@@ -15450,6 +16949,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iSpawnDistanceOverride 500
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.66
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 5753.71 200.497 6932.935
@@ -15468,6 +16970,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_eGroupType PARTISAN_SNIPER
     m_fAILimitThreshold 0.76
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5856.694 273.537 7259.324
   {
@@ -15484,6 +16989,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 500
     m_fAILimitThreshold 0.33
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 5606.426 54.89 9161.504
   {
@@ -15498,6 +17006,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_sDefaultWaypointPrefab "{A70634B518C5C3B8}Prefabs/AI/Waypoints/AIWaypoint_Defend_Small.et"
     m_eGroupType TEAM_AT
     m_fAILimitThreshold 0.33
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 4447.355 12.781 10750.005
@@ -15534,6 +17045,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_fAILimitThreshold 0.55
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7818.503 225.081 4241.347
  }
@@ -15542,6 +17056,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_fAILimitThreshold 0.65
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 8047.251 229.856 3930.618
@@ -15555,6 +17072,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.65
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7809.697 260.917 3925.891
  }
@@ -15564,6 +17084,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
     m_eGroupType TEAM_SNIPER
     m_fAILimitThreshold 0.65
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 7708.119 236.809 4026.344
@@ -15576,6 +17099,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
     m_iDespawnDistanceOverride 600
     m_fAILimitThreshold 0.55
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7880.273 259.849 3976.427
  }
@@ -15583,6 +17109,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType SQUAD_RIFLE
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 7707.985 14.628 8129.168
@@ -15593,6 +17122,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType FIRETEAM
    }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
+   }
   }
   coords 7680.972 14.628 8114.293
   angles 0 -48.183 0
@@ -15601,6 +17133,9 @@ $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPat
   components {
    SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
     m_eGroupType PARTISAN_SNIPER
+   }
+   SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+    "faction affiliation" "USSR"
    }
   }
   coords 7641.236 21.748 8078.045
@@ -19513,6 +21048,11 @@ GenericEntity : "{A9F3C4994839F7A4}Prefabs/Compositions/Locations/Eden/Base_StPi
   }
   GenericEntity {
    ID "5E6ACA2FB3B7A958"
+   components {
+    SCR_FactionAffiliationComponent "{5D36D469534F8E78}" {
+     "faction affiliation" "US"
+    }
+   }
    Flags 0x100403 0
    {
     GenericEntity {
@@ -21819,6 +23359,11 @@ GenericEntity : "{D3BED8377828FFCC}Prefabs/Compositions/Locations/Eden/Base_Powe
    {
     GenericEntity {
      ID "5E68FBDF902BB99C"
+     components {
+      SCR_FactionAffiliationComponent "{5D36D469534F8E78}" {
+       "faction affiliation" "USSR"
+      }
+     }
      Flags 0x100403 0
      {
       GenericEntity {
@@ -21855,16 +23400,31 @@ GenericEntity : "{D3BED8377828FFCC}Prefabs/Compositions/Locations/Eden/Base_Powe
     }
     SCR_SpawnPoint {
      ID "5E6ACA2FF01AEC42"
+     components {
+      SCR_FactionAffiliationComponent "{5A5286F8ED58877B}" {
+       "faction affiliation" "USSR"
+      }
+     }
      Flags 0x100003 0
     }
    }
   }
   GenericEntity {
    ID "5E6ACA2D39A925C6"
+   components {
+    SCR_FactionAffiliationComponent "{5D36D469534F8E78}" {
+     "faction affiliation" "USSR"
+    }
+   }
    Flags 0x100403 0
    {
     GenericEntity {
      ID "5E68EB2C6044E7F4"
+     components {
+      SCR_FactionAffiliationComponent "{5D36D46E9AAC6ACB}" {
+       "faction affiliation" "USSR"
+      }
+     }
      Flags 0x100403 0
      {
       GenericEntity {
@@ -25310,14 +26870,28 @@ $grp GenericEntity : "{E7BA7FE6BA4DB3F1}Prefabs/Systems/MilitaryBase/ConflictSou
      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
       m_fAILimitThreshold 0.65
      }
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "USSR"
+     }
     }
     coords 60.757 -0.713 -12.562
+   }
+   GenericEntity {
+    ID "62388D8F13AD0811"
+    components {
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "USSR"
+     }
+    }
    }
    $grp GenericEntity : "{9273AB931008C271}Prefabs/Systems/AmbientPatrol/AmbientPatrolSpawnpoint_FIA.et" {
     {
      components {
       SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
        m_sDefaultWaypointPrefab "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et"
+      }
+      SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+       "faction affiliation" "USSR"
       }
      }
      coords 25.332 -0.761 30.671
@@ -25328,6 +26902,9 @@ $grp GenericEntity : "{E7BA7FE6BA4DB3F1}Prefabs/Systems/MilitaryBase/ConflictSou
       SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
        m_eGroupType TEAM_AT
        m_fAILimitThreshold 0.65
+      }
+      SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+       "faction affiliation" "USSR"
       }
      }
      coords -59.339 -0.175 34.104
@@ -25439,6 +27016,22 @@ $grp GenericEntity : "{E7BA7FE6BA4DB3F1}Prefabs/Systems/MilitaryBase/ConflictSou
   coords 7531.006 2.441 6689.541
   angles 0 -140.428 0
   {
+   GenericEntity {
+    ID "62388D8FFE98E06F"
+    components {
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "US"
+     }
+    }
+   }
+   GenericEntity {
+    ID "62388D8F13AD0811"
+    components {
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "US"
+     }
+    }
+   }
    GenericEntity : "{22D2EFA80AC9DBD0}Prefabs/Compositions/Slotted/SlotFlatSmall/SupplyCache_S_FIA_03.et" {
     coords -23.965 -0.334 -6.77
     angles 0 83.562 0
@@ -25447,6 +27040,9 @@ $grp GenericEntity : "{E7BA7FE6BA4DB3F1}Prefabs/Systems/MilitaryBase/ConflictSou
     components {
      SCR_AmbientPatrolSpawnPointComponent "{5CCEC6036BBF3EDD}" {
       m_eGroupType TEAM_MG
+     }
+     SCR_FactionAffiliationComponent "{5CCEC6039525B984}" {
+      "faction affiliation" "US"
      }
     }
     coords 25.621 1.75 78.563
@@ -25769,78 +27365,6 @@ $grp GenericEntity : "{FA7A86697340C58C}Prefabs/Compositions/Slotted/SlotFlatSma
  {
   coords 10028.925 2.687 1594.854
   angles 0 106.207 0
- }
- {
-  coords 9941.11 2.541 1562.344
-  angles 0 175.303 0
-  {
-   GenericEntity {
-    ID "5D4539393E1536C3"
-    coords -0.757 -0.01 0.04
-    {
-     GenericEntity {
-      ID "5D45393936823FC0"
-      coords -1.418 -0.022 0.305
-      angles -0.427 0.022 -0.001
-     }
-     GenericEntity {
-      ID "5D45393936823FC3"
-      coords 1.183 -0.021 0.211
-      angles 0.427 179.947 0
-     }
-    }
-   }
-   GenericEntity {
-    ID "5E330D6CFA231272"
-    coords 2.08 -0.041 2.544
-    angles 0 9.495 0
-   }
-   GenericEntity {
-    ID "5D1ED922875C41AD"
-    coords -4.152 -0.01 -1.065
-    angles 0 -2.198 0
-   }
-   GenericEntity {
-    ID "5D1ED922875C415B"
-    coords -3.977 -0.02 1.365
-    angles -0.895 4.848 -0.002
-   }
-   GenericEntity {
-    ID "5D1ED922875C4178"
-    coords 2.757 -0.003 -2.315
-    angles -0.335 -63.329 0.83
-   }
-   GenericEntity {
-    ID "5D1ED922875C418B"
-    coords 4.292 -0.029 1.205
-    angles -0.785 33.372 -0.43
-   }
-   GenericEntity {
-    ID "5D1ED922875C41BB"
-    coords 4.293 -0.041 2.094
-    angles 0 -27.21 0
-   }
-   GenericEntity {
-    ID "5D1ED922875C4149"
-    coords -4.221 -0.01 0.156
-    angles 0 -87.751 0
-   }
-   GenericEntity {
-    ID "5D1ED922875C4163"
-    coords 2.83 -0.015 0.414
-    angles -0.893 0.671 0.063
-   }
-   GenericEntity {
-    ID "5E5CB3055E6F9068"
-    coords 4.3 -0.01 -0.075
-    angles 0 3.351 0
-   }
-   GenericEntity {
-    ID "5E5CB3055E6F9048"
-    coords -4.481 -0.041 2.834
-    angles 0 -94.951 0
-   }
-  }
  }
  {
   components {
